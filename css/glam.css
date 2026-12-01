@@ -239,3 +239,21 @@ body.form-dark #submitBtn:hover { filter: brightness(1.08); }
 body.form-dark .order__note { color: #b4b2c2; }
 body.form-dark .order__trust { color: #c4b5fd; }
 body.form-dark .form-error { background: rgba(255, 107, 129, .12); color: #ff8a9b; }
+
+/* Black Friday look (blackFriday in products.js, body.gl-bf): black and gold, pink kept as the
+   second colour. Banner above the name, ribbon on the main photo, dark blocks go pure black. */
+body.layout-glam.gl-bf { --gl-dark: #0a0a0a; --gl-bf-gold: #f5c542; }
+.gl-bf .ck-ticker { background: #000; border-bottom: 2px solid var(--gl-bf-gold); }
+.gl-bf .ck-ticker span { font-weight: 800; letter-spacing: .04em; }
+.gl-bf .ck-ticker i { color: var(--gl-bf-gold); }
+.gl-bf__banner { display: grid; justify-items: center; gap: .2rem; margin: 0 0 1rem; padding: 1.1rem 1rem 1.2rem; border: 2px solid var(--gl-bf-gold); border-radius: 18px; background: radial-gradient(300px 140px at 50% 0%, rgba(245, 197, 66, .28), transparent 70%), #0a0a0a; color: #fff; text-align: center; }
+.gl-bf__banner small { color: var(--gl-bf-gold); font-size: .75rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.gl-bf__banner strong { font-family: "Inter", system-ui, sans-serif; font-size: clamp(2.2rem, 11vw, 3.4rem); font-style: italic; font-weight: 900; line-height: 1; letter-spacing: -.03em; }
+.gl-bf__banner em { color: var(--gl-bf-gold); font-style: inherit; }
+.gl-bf__banner span { color: #e9e2c8; font-size: .92rem; font-weight: 700; }
+body.gl-bf .gallery__main { position: relative; overflow: hidden; }
+body.gl-bf .gallery__main::after { content: "BLACK FRIDAY"; position: absolute; top: 18px; right: -46px; width: 180px; padding: .35rem 0; background: #000; color: var(--gl-bf-gold); font-size: .78rem; font-weight: 900; letter-spacing: .1em; text-align: center; transform: rotate(45deg); box-shadow: 0 4px 12px rgba(0, 0, 0, .35); pointer-events: none; }
+.gl-bf .gl-dark { background: radial-gradient(500px 260px at 50% 0%, rgba(245, 197, 66, .16), transparent 70%), var(--gl-dark); }
+.gl-bf .gl-eye--dark { background: rgba(245, 197, 66, .12); border-color: rgba(245, 197, 66, .5); color: var(--gl-bf-gold); }
+.gl-bf .gl-light { background: #f6f3ee; }
+.gl-bf .gl-final__box { background: radial-gradient(400px 200px at 50% 0%, rgba(245, 197, 66, .3), transparent 70%), var(--gl-dark); border: 2px solid var(--gl-bf-gold); }

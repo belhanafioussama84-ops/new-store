@@ -1058,6 +1058,9 @@ const PRODUCTS = [
       { qty: 2, price: 69.99, label: "2 tarros · 60 días", tag: "Best value" },
     ],
     layout: "glam",
+    // Black Friday look (user, 1 Dec 2026), same prices. Delete blackFriday + ticker to go back to the pink page.
+    blackFriday: { eyebrow: "🖤 Oferta especial", text: "2 tarros por $69.99 · Envío gratis · Pagas al recibir" },
+    ticker: ["🖤 BLACK FRIDAY", "🔥 2 TARROS POR $69.99", "🚚 ENVÍO GRATIS A TODO EL SALVADOR", "💵 PAGAS AL RECIBIR"],
     // Order form like the user's screenshot (14 Nov 2026): dark purple box, uppercase labels,
     // Departamento and Ciudad/Municipio picked from lists, "Completar pedido" button (js/landing.js, css/glam.css)
     darkForm: true,
