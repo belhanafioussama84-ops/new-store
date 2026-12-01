@@ -80,7 +80,10 @@
     current = (i + images.length) % images.length; // the arrows loop from the last photo to the first
     i = current;
     $("#galleryMain").classList.remove("is-empty");
-    $("#galleryMain").innerHTML = `<img src="${esc(images[i])}" alt="${esc(p.name)}"
+    // An .mp4 in "images" plays as a silent looping video (its .jpg is shown while it loads)
+    $("#galleryMain").innerHTML = /\.mp4$/i.test(images[i])
+      ? `<video src="${esc(images[i])}" poster="${esc(images[i].replace(/\.mp4$/i, ".jpg"))}" autoplay muted loop playsinline preload="metadata"></video>`
+      : `<img src="${esc(images[i])}" alt="${esc(p.name)}"
       onerror="this.parentElement.classList.add('is-empty'); this.parentElement.textContent = '${esc(p.icon || "")}';" />`;
     document.querySelectorAll(".thumb").forEach((t) => t.classList.toggle("is-active", Number(t.dataset.img) === i));
     $("#galleryCount").textContent = `${i + 1} / ${images.length}`;
@@ -405,7 +408,7 @@
     }));
     // "Is it for me?": tap to choose
     document.querySelectorAll(".gl-ideal__card").forEach((c) => c.addEventListener("click", () => c.classList.toggle("is-on")));
-  } else if (p.layout === "pro" || p.layout === "violet" || p.layout === "clear") {
+  } else if (["pro", "violet", "clear", "zen"].includes(p.layout)) {
     // layout: "pro" — navy and green blocks like the user's drain-claw reference page (css/pro.css):
     // dark name bar + green strip on top, then the page is a list of blocks ("blocks" in products.js),
     // each one typed by its key: img, h, p, anchor, ba, feats, cta, table, tiles, steps, dark, box,
@@ -415,6 +418,9 @@
     // layout: "clear" — like the user's Clearzal reference page (css/clear.css): dark moving
     // announcement bar on top (ticker), green pill button with a black border, then the ad images
     // one under the other with no gap and no text.
+    // layout: "zen" — navy and gold like the user's pillow reference page (zensleeparg.com, css/zen.css):
+    // ✓ list + feature cards under the price, trust row under the button, then the blocks below
+    // (slider, cards, positions, spots, compare, arrive, promise, band).
     document.body.classList.add("layout-story", "layout-pro", `layout-${p.layout}`);
     const E = (s) => esc(T(s));
     const B = (s) => E(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); // **bold** inside a text
@@ -428,6 +434,13 @@
     // ✓ points in 2 columns under the price (topChecks: [[icon, text]])
     if (p.topChecks) $("#pPrice").insertAdjacentHTML("afterend", `
       <ul class="pr-topchecks">${p.topChecks.map(([i, t]) => `<li><span>${esc(i)}</span>${E(t)}</li>`).join("")}</ul>`);
+    // Small feature cards after the ✓ points (topChips: [[icon, text]]), a line under them (topNote)
+    if (p.topChips) (document.querySelector(".pr-topchecks") || $("#pPrice")).insertAdjacentHTML("afterend", `
+      <ul class="zn-chips">${p.topChips.map(([i, t]) => `<li><span>${esc(i)}</span>${E(t)}</li>`).join("")}</ul>
+      ${p.topNote ? `<p class="zn-topnote">${E(p.topNote)}</p>` : ""}`);
+    // Row of small trust icons under the order button (trustRow: [[icon, title, text]])
+    if (p.trustRow) $("#orderForm").insertAdjacentHTML("afterend", `
+      <ul class="zn-trust">${p.trustRow.map(([i, t, x]) => `<li><span>${esc(i)}</span><strong>${E(t)}</strong><small>${E(x)}</small></li>`).join("")}</ul>`);
     const pic = (src, alt = "") => /\.mp4$/i.test(src)
       ? `<video src="${esc(src)}" poster="${esc(src.replace(/\.mp4$/i, ".jpg"))}" autoplay muted loop playsinline preload="metadata"></video>`
       : `<img src="${esc(src)}" alt="${E(alt)}" loading="lazy" onerror="this.remove()" />`;
@@ -475,6 +488,72 @@
           ${b.safe.eyebrow ? `<small>${E(b.safe.eyebrow)}</small>` : ""}<h2>${E(b.safe.title)}</h2>
           <div class="pr-safe__grid">${b.safe.items.map(([i, t, x]) => `<div><span>${esc(i)}</span><strong>${E(t)}</strong><p>${E(x)}</p></div>`).join("")}</div>
         </div>`;
+      // ----- "zen" blocks (css/zen.css) -----
+      // Centred head used by the zen sections: gold pill, big title, grey text
+      const head = (x, dark) => `<div class="zn-head${dark ? " is-dark" : ""}">${x.eyebrow ? `<small>${E(x.eyebrow)}</small>` : ""}<h2>${E(x.h)}</h2>${x.p ? `<p>${B(x.p)}</p>` : ""}</div>`;
+      const btn = (t) => t ? `<a href="#order" class="zn-btn">${E(t)}</a>` : "";
+      // Before / after photo with a bar to slide, then a table "before | after"
+      if (b.slider) { const x = b.slider; return `
+        <section class="zn-full zn-navy">${head(x, true)}
+          <div class="zn-ba" style="--pos:50%">
+            ${pic(x.after.img, x.after.label)}
+            <div class="zn-ba__before">${pic(x.before.img, x.before.label)}</div>
+            <span class="zn-ba__tag is-before">${E(x.before.label)}</span><span class="zn-ba__tag is-after">${E(x.after.label)}</span>
+            <span class="zn-ba__bar" aria-hidden="true"><i>↔</i></span>
+            <input type="range" min="0" max="100" value="50" aria-label="${E("Deslizá ↔")}" />
+          </div>
+          <div class="zn-ba__rows">${x.rows.map(([k, bad, good]) => `<div><b>${E(k)}</b><span class="is-bad">${E(bad)}</span><span class="is-good">${E(good)}</span></div>`).join("")}</div>
+          ${btn(x.cta)}
+        </section>`; }
+      // Photo cards with a title and a line, 2 per row on phones, 3 on computers
+      if (b.cards) { const x = b.cards; return `
+        <section class="zn-sec">${head(x)}
+          <div class="zn-cards">${x.items.map(([src, t, s]) => `<figure>${pic(src, t)}<figcaption><strong>${E(t)}</strong><small>${E(s)}</small></figcaption></figure>`).join("")}</div>
+          ${x.pills ? `<ul class="zn-pills">${x.pills.map((t) => `<li>${E(t)}</li>`).join("")}</ul>` : ""}
+        </section>`; }
+      // Tabs: one photo + text per sleeping position
+      if (b.positions) { const x = b.positions; return `
+        <section class="zn-sec">${head(x)}
+          <div class="zn-tabs" role="tablist">${x.items.map((it, i) => `<button type="button" role="tab" class="${i ? "" : "is-on"}" data-tab="${i}">${E(it.tab)}</button>`).join("")}</div>
+          <div class="zn-pos">${x.items.map((it, i) => `
+            <article class="${i ? "" : "is-on"}" data-pane="${i}">
+              <figure>${pic(it.img, it.title)}</figure>
+              <div><small>0${i + 1} · ${E("Posición")} ${i + 1}</small><h3>${E(it.title)}</h3><p>${E(it.text)}</p>
+                <ul>${it.checks.map((c) => `<li>${E(c)}</li>`).join("")}</ul></div>
+            </article>`).join("")}
+          </div>
+        </section>`; }
+      // Product photo + buttons; each button shows its own photo and text in the panel
+      if (b.spots) { const x = b.spots; return `
+        <section class="zn-full zn-navy">${head(x, true)}
+          <figure class="zn-spots__img">${pic(x.img)}</figure>
+          <div class="zn-spots__btns">${x.items.map((it, i) => `<button type="button" class="${i ? "" : "is-on"}" data-spot="${i}">${E(it.label)}</button>`).join("")}</div>
+          <div class="zn-spots__panel">${x.items.map((it, i) => `
+            <article class="${i ? "" : "is-on"}" data-spotpane="${i}">${pic(it.img, it.title)}<div><small>${E(it.tag)}</small><h3>${E(it.title)}</h3><p>${E(it.text)}</p></div></article>`).join("")}
+          </div>
+        </section>`; }
+      // Ours vs an ordinary one: ✓ / ✗ / ~ table
+      if (b.compare) { const x = b.compare; const mark = (v) => v === true ? `<i class="is-yes">✓</i>` : v === "~" ? `<i class="is-mid">~</i>` : `<i class="is-no">✕</i>`; return `
+        <section class="zn-sec">${head(x)}
+          <div class="zn-cmp">
+            <div class="zn-cmp__top"><span></span><figure class="is-ours">${pic(x.ours[0], x.ours[1])}<b>${E(x.ours[1])}</b></figure><figure>${pic(x.theirs[0], x.theirs[1])}<b>${E(x.theirs[1])}</b></figure></div>
+            ${x.rows.map(([t, a, c]) => `<div><span>${E(t)}</span>${mark(a)}${mark(c)}</div>`).join("")}
+          </div>
+          ${x.note ? `<p class="zn-cmp__note">${B(x.note)}</p>` : ""}
+        </section>`; }
+      // Numbered delivery steps
+      if (b.arrive) { const x = b.arrive; return `
+        <section class="zn-sec">${head(x)}
+          ${x.img ? `<figure class="zn-arrive__img">${pic(x.img)}</figure>` : ""}
+          <ol class="zn-arrive">${x.steps.map(([t, s]) => `<li><strong>${E(t)}</strong><p>${E(s)}</p></li>`).join("")}</ol>
+        </section>`; }
+      // Last big banner: photo, round badge, title, text, button
+      if (b.promise) { const x = b.promise; return `
+        <section class="zn-full zn-promise">
+          <figure>${pic(x.img)}</figure>
+          <div><span class="zn-promise__badge"><b>${E(x.big)}</b><small>${E(x.small)}</small></span>
+            <h2>${E(x.h)}</h2><p>${E(x.p)}</p>${btn(x.cta)}</div>
+        </section>`; }
       return "";
     };
     // Real customer reviews only (customerReviews in products.js: name, place, text, stars, image).
@@ -490,6 +569,14 @@
         </article>`).join("")}
       </div>` : "";
     $("#story").innerHTML = `<section class="wrap pr-story">${(p.blocks || []).map(block).join("")}${reviews}</section>`;
+    // zen blocks: before/after bar, position tabs, feature buttons
+    document.querySelectorAll(".zn-ba").forEach((ba) => ba.querySelector("input").addEventListener("input", (e) => ba.style.setProperty("--pos", `${e.target.value}%`)));
+    const pick = (btns, panes, key, paneKey) => btns.forEach((x) => x.addEventListener("click", () => {
+      btns.forEach((y) => y.classList.toggle("is-on", y === x));
+      panes.forEach((y) => y.classList.toggle("is-on", y.dataset[paneKey] === x.dataset[key]));
+    }));
+    document.querySelectorAll(".zn-sec").forEach((s) => pick(s.querySelectorAll("[data-tab]"), s.querySelectorAll("[data-pane]"), "tab", "pane"));
+    document.querySelectorAll(".zn-navy").forEach((s) => pick(s.querySelectorAll("[data-spot]"), s.querySelectorAll("[data-spotpane]"), "spot", "spotpane"));
     if (p.warning) $("#story .pr-story").insertAdjacentHTML("beforeend", `<div class="pr-warn"><strong>⚠️ ${T("Important")}</strong><p>${E(p.warning)}</p></div>`);
     if (p.box) $("#faq").insertAdjacentHTML("afterend", `
       <section class="wrap pr-end">${block({ box: p.box })}

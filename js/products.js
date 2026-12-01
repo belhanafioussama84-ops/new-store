@@ -1751,6 +1751,156 @@ const PRODUCTS = [
       { q: "¿Cuánto tarda en llegar?", a: "Entre 1 y 3 días hábiles, según tu departamento. El envío es gratis." },
     ],
   },
+  {
+    id: "almohada-ergonomica",
+    // El Salvador only (user, 1 Dec 2026): Spanish, US dollars. Page = the user's reference
+    // zensleeparg.com/products/ergocontour-pro-almohada-cervical (saved by the user with Ctrl+S),
+    // copied block by block in its navy and gold look: layout "zen" (css/zen.css).
+    // Their brand is taken out: "ErgoContour Pro" label → "Almohada Ergonómica" on the difference
+    // image and the video, ZenSleep logo hidden on the t-shirts, "Viral en TikTok / infobae" cut off
+    // the first photo, "Diseño patentado / 30 días de prueba" rows → "Funda lavable / Forma ergonómica".
+    // Left out: their customer reviews and avatars, "+1.7k / +15.000 clientes", "80% vendido",
+    // "Somos los originales", Made in Argentina, their team / orders photos, cuotas / Mercado Pago,
+    // the 30-day money-back guarantee (not ours), and their pain-relief claims.
+    name: "Almohada Ergonómica",
+    sku: "LD-P-8140063", // LatinDrop SKU (user, 1 Dec 2026)
+    countries: ["sv"],
+    category: "Health & comfort",
+    price: 45, // user's price
+    oldPrice: 53.99, // user: shown crossed out
+    rating: 4.8,
+    reviews: 0,
+    badge: "New",
+    icon: "🛏️",
+    image: "images/almohada-hero.jpg",
+    squarePhotos: true,
+    images: [
+      "images/almohada-hero.jpg",
+      "images/almohada-video.mp4",
+      "images/almohada-diferencia.jpg",
+      "images/almohada-abrazo.jpg",
+      "images/almohada-vs.jpg",
+    ],
+    description: "¿Te despiertas con el cuello duro, los hombros cargados o los brazos dormidos? Muchas veces es la almohada. La Almohada Ergonómica sostiene tu cuello en su curva natural toda la noche. Tú duermes, tu cuello descansa.",
+    offers: [
+      { qty: 1, price: 45, label: "1 Almohada" },
+      { qty: 2, price: 79.99, label: "2 Almohadas · Para ti y tu pareja", tag: "Best value" }, // my suggestion
+    ],
+    layout: "zen",
+    blackFriday: { eyebrow: "Edición especial", text: "Envío gratis · Pagas al recibir" },
+    timeline: [1, 1, 3],
+    topChecks: [
+      ["✓", "Sostiene tu cuello toda la noche"],
+      ["✓", "Ayuda a relajar cuello y hombros"],
+      ["✓", "Sirve para cualquier posición al dormir"],
+      ["✓", "Espuma viscoelástica que no se aplasta"],
+    ],
+    topChips: [["〰️", "Curva cervical"], ["🫶", "Ranuras para hombros"], ["💪", "No se aplasta"], ["🧺", "Funda lavable"], ["🚚", "Envío gratis · Llega en 1 a 3 días hábiles"]],
+    trustRow: [["💵", "Pagas al recibir", "en efectivo"], ["🚚", "Envío gratis", "a todo El Salvador"], ["📦", "1 a 3 días", "hábiles"]],
+    blocks: [
+      { slider: {
+        eyebrow: "Deja de despertarte con el cuello duro",
+        h: "Mira el cambio que genera la Almohada Ergonómica",
+        p: "Si te levantas con el cuello duro o los brazos dormidos, no es la edad: es cómo queda tu cuello toda la noche. Mueve la línea y mira la diferencia.",
+        before: { img: "images/almohada-antes.webp", label: "Antes" },
+        after: { img: "images/almohada-despues.webp", label: "Con la almohada" },
+        rows: [
+          ["Cuello", "Doblado", "Alineado"],
+          ["Cervical", "Sin apoyo toda la noche", "Sostenida en su curva natural"],
+          ["Hombros", "Cargados y tensos", "Relajados y bien apoyados"],
+          ["Brazos", "Se duermen", "Sin presión"],
+          ["Al despertar", "Rigidez y cansancio", "Descansado y con energía"],
+        ],
+        cta: "Quiero dormir así",
+      } },
+      { img: "images/almohada-video.mp4", alt: "Mira lo que pasa mientras duermes" },
+      { cards: {
+        eyebrow: "Lo que cambia cuando duermes bien",
+        h: "Todo lo que soluciona",
+        p: "Con tu cuello bien sostenido toda la noche, esto es lo que empiezas a notar.",
+        items: [
+          ["images/almohada-boca-arriba.webp", "Cuello alineado", "Descansa en su curva natural."],
+          ["images/almohada-brazos.webp", "Adiós brazos dormidos", "Sin presión en el cuello."],
+          ["images/almohada-espalda.webp", "Espalda relajada", "Sin nudos entre los hombros."],
+          ["images/almohada-costado.webp", "Hombros relajados", "Las ranuras les hacen lugar."],
+          ["images/almohada-manana.webp", "Te levantas descansado", "Con energía desde temprano."],
+          ["images/almohada-pareja.webp", "Duermes de corrido", "Sin dar vueltas en la cama."],
+        ],
+        pills: ["Espuma viscoelástica", "Funda lavable", "Envío gratis"],
+      } },
+      { positions: {
+        eyebrow: "Para cualquier posición",
+        h: "Duerme como quieras, tu cuello descansa",
+        p: "Una sola almohada que se adapta a cómo duermes.",
+        items: [
+          { tab: "De costado", img: "images/almohada-pos-costado.jpg", title: "De costado", text: "Apoya el cuello en uno de los lados más altos. El hombro entra en la ranura y tu cabeza queda alineada con la columna.", checks: ["Hombro sin aplastar", "Cuello alineado", "Brazos sin hormigueo"] },
+          { tab: "Boca arriba", img: "images/almohada-pos-arriba.jpg", title: "Boca arriba", text: "Apoya la cabeza en el centro. La curva sostiene tu cuello y los hombros descansan relajados sobre la cama.", checks: ["Cuello en su curva natural", "Cabeza a la altura justa", "Hombros relajados"] },
+          { tab: "Boca abajo", img: "images/almohada-pos-abajo.jpg", title: "Boca abajo", text: "Apoya la cara en la zona central y los brazos a los lados. Así el cuello no queda torcido toda la noche.", checks: ["Cuello sin torcer", "Brazos cómodos", "Respiras tranquilo"] },
+        ],
+      } },
+      { spots: {
+        eyebrow: "Diseñada para tu cuello",
+        h: "Cada detalle pensado para tu descanso",
+        p: "Toca cada punto y descubre qué la hace distinta.",
+        img: "images/almohada-producto.webp",
+        items: [
+          { label: "Curva cervical", img: "images/almohada-curva.webp", tag: "Forma", title: "Curva cervical", text: "La parte más alta va debajo del cuello y lo sostiene en su curva natural toda la noche. Así deja de quedar doblado." },
+          { label: "Ranuras para hombros", img: "images/almohada-hombros.webp", tag: "Diseño", title: "Ranuras para hombros", text: "Sus ranuras le hacen lugar a los hombros para que queden en una posición natural y no se carguen mientras duermes." },
+          { label: "Viscoelástica", img: "images/almohada-viscoelastica.webp", tag: "Material", title: "Espuma viscoelástica", text: "Se adapta a la forma de tu cuello, sostiene sin hundirse de más y vuelve a su forma cada mañana. No se aplasta con el uso." },
+          { label: "Cualquier posición", img: "images/almohada-posicion.webp", tag: "Uso", title: "Cualquier posición", text: "Tiene una altura cómoda para dormir de costado, boca arriba o boca abajo, y también si tienes hombros anchos." },
+          { label: "Despiertas con energía", img: "images/almohada-energia.webp", tag: "Descanso", title: "Despiertas con energía", text: "Con un apoyo estable das menos vueltas en la cama y descansas mejor. Te levantas con energía para empezar el día." },
+          { label: "Funda lavable", img: "images/almohada-funda.webp", tag: "Limpieza", title: "Funda lavable", text: "Viene con una funda suave que se quita y se lava fácil, para que tu almohada esté siempre limpia." },
+        ],
+      } },
+      { compare: {
+        eyebrow: "No todas las almohadas son iguales",
+        h: "¿Realmente hace la diferencia?",
+        p: "Mejor apoyo, mejor postura y mejores mañanas. Compárala tú.",
+        ours: ["images/almohada-producto.webp", "Almohada Ergonómica"],
+        theirs: ["images/almohada-comun.webp", "Almohada común"],
+        rows: [
+          ["Sostiene el cuello toda la noche", true, false],
+          ["Ayuda con la rigidez y los brazos dormidos", true, false],
+          ["No se aplasta con el uso", true, false],
+          ["Sirve para todas las posiciones", true, false],
+          ["Ranuras para los hombros", true, false],
+          ["Funda lavable", true, "~"],
+          ["Pagas al recibir, envío gratis", true, "~"],
+        ],
+        note: "Una almohada común se hunde y te deja el cuello doblado. La **Almohada Ergonómica** sostiene tu cuello y cambia cómo te levantas.",
+      } },
+      { img: "images/almohada-diferencia.jpg", alt: "Almohada común vs Almohada Ergonómica" },
+      { img: "images/almohada-vs.jpg", alt: "Una mejor manera de descansar tu cuello" },
+      { band: ["Almohada Ergonómica", "✦", "Envío gratis", "✦", "Pagas al recibir", "✦", "Todo El Salvador", "✦"] },
+      { arrive: {
+        eyebrow: "Así llega tu pedido",
+        h: "De nuestra bodega a la puerta de tu casa",
+        p: "Pides hoy y la recibes en 1 a 3 días hábiles.",
+        steps: [
+          ["Haces tu pedido", "Llenas el formulario con tu nombre, teléfono y dirección. No pagas nada ahora."],
+          ["Te llamamos para confirmar", "Confirmamos tu pedido y tu dirección por teléfono."],
+          ["Sale tu almohada", "La empacamos bien protegida y sale hacia tu departamento."],
+          ["Llega a tu casa, gratis", "Envío gratis a todo El Salvador. Pagas en efectivo cuando la recibes, y esa misma noche ya duermes mejor."],
+        ],
+      } },
+      { promise: {
+        img: "images/almohada-luna.webp",
+        big: "$0",
+        small: "hoy",
+        h: "Pruébala sin riesgo: pagas al recibir",
+        p: "No pagas nada por adelantado. Recibes tu Almohada Ergonómica en casa y pagas en efectivo al repartidor.",
+        cta: "Pídela ahora",
+      } },
+    ],
+    faq: [
+      { q: "¿Para quién es?", a: "Para cualquier persona que se despierte con el cuello duro, los hombros cargados o los brazos dormidos. Si tienes una lesión, consulta a tu médico antes de usarla." },
+      { q: "¿Cómo se usa?", a: "Apoya la parte más alta debajo del cuello, no de la cabeza. Las primeras noches deja que el cuerpo se acostumbre sin volver a tu almohada vieja." },
+      { q: "¿Sirve para cualquier posición?", a: "Sí: de costado, boca arriba o boca abajo, y también si tienes hombros anchos." },
+      { q: "¿Se nota desde la primera noche?", a: "Muchas personas lo notan pronto. Si venías usando una almohada que no te sostenía, tu cuerpo puede necesitar algunas noches para acostumbrarse." },
+      { q: "¿Se aplasta con el uso?", a: "No. Es de espuma viscoelástica: se adapta a tu cuello y vuelve a su forma cada mañana." },
+      { q: "¿Cómo la limpio?", a: "Viene con una funda suave que se quita y se lava, así la mantienes siempre limpia." },
+    ],
+  },
 ];
 
 // A link to a product sold in other countries only (e.g. an ad link without &country=lb, opened
