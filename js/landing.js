@@ -32,6 +32,12 @@
   // ticker: dark moving announcement bar on top of the page, any layout (css/clear.css)
   if (p.ticker?.length) { const row = p.ticker.map((w) => `<span>${esc(T(w))}<i aria-hidden="true">✦</i></span>`).join(""); document.body.insertAdjacentHTML("afterbegin", `
       <div class="ck-ticker" role="region" aria-label="Anuncios"><div class="ck-ticker__track"><div>${row}</div><div aria-hidden="true">${row}</div></div></div>`); }
+  // blackFriday: { eyebrow, text } — any layout: black and gold banner above the name, "BLACK FRIDAY"
+  // ribbon on the photo, black bar on top (css/glam.css, body.gl-bf). Delete it in products.js to remove.
+  if (p.blackFriday) {
+    document.body.classList.add("gl-bf");
+    $("#pName").insertAdjacentHTML("beforebegin", `<div class="gl-bf__banner"><small>${esc(T(p.blackFriday.eyebrow || ""))}</small><strong>BLACK <em>FRIDAY</em></strong><span>${esc(T(p.blackFriday.text))}</span></div>`);
+  }
   const unitFull = p.oldPrice || p.price; // price per item before any discount
   // Bundle offers: [{ qty, price, tag? }]. Without them there is a single "1 piece" offer.
   const offers = p.offers?.length ? p.offers : [{ qty: 1, price: p.price }];
@@ -218,12 +224,6 @@
     const eye = (s, dark) => `<p class="gl-eye${dark ? " gl-eye--dark" : ""}">${E(s)}</p>`;
     const vid = (src, cls = "") => `<video class="${cls}" src="${esc(src)}" poster="${esc(src.replace(/\.mp4$/i, ".jpg"))}" muted loop playsinline preload="none"></video>`;
     if (p.promo) $("#pName").insertAdjacentHTML("beforebegin", `<p class="gl-promo">🎉 ${E(p.promo)}</p>`);
-    // blackFriday: { eyebrow, text } — black and gold look (css/glam.css, body.gl-bf), big banner above
-    // the name, "BLACK FRIDAY" ribbon on the photo. Delete it in products.js to go back to pink.
-    if (p.blackFriday) {
-      document.body.classList.add("gl-bf");
-      $("#pName").insertAdjacentHTML("beforebegin", `<div class="gl-bf__banner"><small>${E(p.blackFriday.eyebrow || "")}</small><strong>BLACK <em>FRIDAY</em></strong><span>${E(p.blackFriday.text)}</span></div>`);
-    }
     const below = document.createElement("div");
     below.className = "buy__after";
     ["#pDesc", ".buy__hot", ".buy__check", ".buy__perks", ".eta"].forEach((s) => { const el = $(s); if (el) below.appendChild(el); });

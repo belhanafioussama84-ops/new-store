@@ -242,7 +242,8 @@ body.form-dark .form-error { background: rgba(255, 107, 129, .12); color: #ff8a9
 
 /* Black Friday look (blackFriday in products.js, body.gl-bf): black and gold, pink kept as the
    second colour. Banner above the name, ribbon on the main photo, dark blocks go pure black. */
-body.layout-glam.gl-bf { --gl-dark: #0a0a0a; --gl-bf-gold: #f5c542; }
+body.gl-bf { --gl-bf-gold: #f5c542; }
+body.layout-glam.gl-bf { --gl-dark: #0a0a0a; }
 .gl-bf .ck-ticker { background: #000; border-bottom: 2px solid var(--gl-bf-gold); }
 .gl-bf .ck-ticker span { font-weight: 800; letter-spacing: .04em; }
 .gl-bf .ck-ticker i { color: var(--gl-bf-gold); }

@@ -1628,6 +1628,9 @@ const PRODUCTS = [
       { qty: 2, price: 79.99, label: "2 loncheras · Para ti y tu pareja", tag: "Best value" },
     ],
     layout: "story",
+    // Black Friday look (user, 1 Dec 2026), same prices. Delete blackFriday + ticker to remove it.
+    blackFriday: { eyebrow: "🖤 Oferta especial", text: "2 loncheras por $79.99 · Envío gratis · Pagas al recibir" },
+    ticker: ["🖤 BLACK FRIDAY", "🔥 2 LONCHERAS POR $79.99", "🚚 ENVÍO GRATIS A TODO EL SALVADOR", "💵 PAGAS AL RECIBIR"],
     timeline: [1, 1, 3],
     headline: "Tu almuerzo frío ya no te quita la tarde",
     subheadline: "Lonchera eléctrica portátil: calienta tu comida en minutos, en la oficina o donde estés.",
