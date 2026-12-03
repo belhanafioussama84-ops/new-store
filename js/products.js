@@ -1766,7 +1766,7 @@ const PRODUCTS = [
     sku: "LD-P-8140063", // LatinDrop SKU (user, 1 Dec 2026)
     countries: ["sv"],
     category: "Health & comfort",
-    price: 45, // user's price
+    price: 43.99, // user's price (was 45, changed 3 Dec 2026)
     oldPrice: 53.99, // user: shown crossed out
     rating: 4.8,
     reviews: 0,
@@ -1783,7 +1783,7 @@ const PRODUCTS = [
     ],
     description: "¿Te despiertas con el cuello duro, los hombros cargados o los brazos dormidos? Muchas veces es la almohada. La Almohada Ergonómica sostiene tu cuello en su curva natural toda la noche. Tú duermes, tu cuello descansa.",
     offers: [
-      { qty: 1, price: 45, label: "1 Almohada" },
+      { qty: 1, price: 43.99, label: "1 Almohada" },
       { qty: 2, price: 79.99, label: "2 Almohadas · Para ti y tu pareja", tag: "Best value" }, // my suggestion
     ],
     layout: "zen",
