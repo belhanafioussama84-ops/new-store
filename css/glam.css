@@ -252,6 +252,13 @@ body.layout-glam.gl-bf { --gl-dark: #0a0a0a; }
 .gl-bf__banner strong { font-family: "Inter", system-ui, sans-serif; font-size: clamp(2.2rem, 11vw, 3.4rem); font-style: italic; font-weight: 900; line-height: 1; letter-spacing: -.03em; }
 .gl-bf__banner em { color: var(--gl-bf-gold); font-style: inherit; }
 .gl-bf__banner span { color: #e9e2c8; font-size: .92rem; font-weight: 700; }
+/* Phones (user, 3 Dec 2026): small banner on one short block so the order form shows on the first screen */
+@media (max-width: 860px) {
+  .gl-bf__banner { gap: 0; margin: 0 0 .5rem; padding: .45rem .8rem .5rem; border-width: 1.5px; border-radius: 12px; }
+  .gl-bf__banner small { font-size: .62rem; letter-spacing: .12em; }
+  .gl-bf__banner strong { font-size: 1.6rem; }
+  .gl-bf__banner span { font-size: .74rem; }
+}
 body.gl-bf .gallery__main { position: relative; overflow: hidden; }
 body.gl-bf .gallery__main::after { content: "BLACK FRIDAY"; position: absolute; top: 18px; right: -46px; width: 180px; padding: .35rem 0; background: #000; color: var(--gl-bf-gold); font-size: .78rem; font-weight: 900; letter-spacing: .1em; text-align: center; transform: rotate(45deg); box-shadow: 0 4px 12px rgba(0, 0, 0, .35); pointer-events: none; }
 .gl-bf .gl-dark { background: radial-gradient(500px 260px at 50% 0%, rgba(245, 197, 66, .16), transparent 70%), var(--gl-dark); }
