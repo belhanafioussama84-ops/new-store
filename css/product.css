@@ -411,6 +411,14 @@ body.gallery-square .gallery__main img { object-fit: contain; }
   .about__media { justify-self: center; }
   .steps { grid-template-columns: 1fr; }
 }
+/* Phones, every layout (user, 3 Dec 2026): small photo so the order form shows on the first screen */
+@media (max-width: 860px) {
+  .crumbs, #pCat { display: none; }
+  body .product .gallery .gallery__main { aspect-ratio: auto; height: min(28vh, 240px); }
+  body .product .gallery .gallery__main img, body .product .gallery .gallery__main video { width: 100%; height: 100%; object-fit: contain; }
+  body .product .gallery__thumbs { display: none; }
+  body .product { gap: .6rem; }
+}
 @media (max-width: 600px) {
   .top__nav { display: none; }
   .top__inner { grid-template-columns: 1fr auto; }

@@ -663,6 +663,17 @@
       `<details><summary>${esc(T(f.q))}</summary><p>${esc(T(f.a))}</p></details>`).join(""));
   }
 
+  /* ---------- Form first (user, 3 Dec 2026), every country and layout ---------- */
+  // Small photo, name and price, then the order form straight away: everything else that sat
+  // between the price and the form (text, ✓ points, cards, perks, timeline) moves under the form.
+  {
+    let below = $(".buy__after");
+    if (!below) { below = document.createElement("div"); below.className = "buy__after"; $("#order").after(below); }
+    const before = [...below.children];
+    ["#pDesc", ".gl-sub", ".trust3", ".rt-features", ".pr-topchecks", ".zn-chips", ".zn-topnote", ".buy__hot", ".buy__check", ".buy__perks", ".eta"]
+      .forEach((s) => { const el = $(s); if (el && !below.contains(el)) below.insertBefore(el, before[0] || null); });
+  }
+
   /* ---------- Offers ---------- */
   // Small product photos, one per piece (max 3), shown in each offer
   const thumbs = (qty) => `<span class="offer__pics">${
