@@ -161,7 +161,7 @@ body.gallery-square .gallery__main img { object-fit: contain; }
 .thumb img { width: 100%; height: 100%; object-fit: cover; }
 .thumb.is-active { border-color: var(--accent); }
 
-.buy { display: grid; gap: 1rem; }
+.buy { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 /* Product head: category, title, text, "selling fast", price, perks */
 .buy__cat { margin: 0 0 .5rem; font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
 .buy__head h1 { margin-bottom: .6rem; font-size: clamp(1.8rem, 3.4vw, 2.5rem); line-height: 1.15; }
@@ -206,7 +206,7 @@ body.gallery-square .gallery__main img { object-fit: contain; }
   .offer { gap: .6rem; padding: .8rem .75rem; }
   .offer__pics img { width: 32px; height: 32px; }
   .offer__pics img + img { margin-left: -22px; }
-  .offer__main strong { font-size: 1rem; white-space: nowrap; }
+  .offer__main strong { font-size: 1rem; line-height: 1.25; } /* long offer names go on 2 lines instead of pushing the page wider (user, 3 Dec 2026) */
   .offer__main small span { white-space: nowrap; }
 }
 @media (max-width: 420px) { .offer__pics { display: none; } }
