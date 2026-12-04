@@ -25,6 +25,8 @@ const STORE = {
   // Events sent: PageView (every page), ViewContent (product page),
   // InitiateCheckout (order button), Purchase (thank-you page, once per order).
   metaPixel: "2505097906522683",
+  // More pixels on every page of every country, same events (user, 4 Dec 2026)
+  morePixels: ["1337540600747834"],
   // Extra pixels for one country only (e.g. a partner's pixel): they get the same events,
   // only when the visitor is in that country. tz: Yasse's pixel.
   countryPixels: { tz: ["1652578138950300"] },
