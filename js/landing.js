@@ -831,11 +831,16 @@
     let zones = null;
     const fillZones = () => {
       if (!zsel.isConnected) return;
-      const list = zones?.[$("#region").value]?.[$("#city").value] || [];
+      let list = zones?.[$("#region").value]?.[$("#city").value] || [];
+      // A municipio with no zones in the LatinDrop template (Petatán, San Miguel Sigüilá): the municipio
+      // itself, already chosen, so the order is never blocked
+      const lone = zones && $("#city").value && !list.length;
+      if (lone) list = [$("#city").value];
       const keep = zsel.value;
       zsel.innerHTML = `<option value="">${esc(T(list.length ? "Zone / village" : "Choose your municipality first"))}</option>`
         + list.map((z) => `<option value="${esc(z)}">${esc(z)}</option>`).join("");
       if (list.includes(keep)) zsel.value = keep;
+      if (lone) zsel.value = list[0];
     };
     $("#region").addEventListener("change", fillZones);
     $("#city").addEventListener("change", fillZones);
