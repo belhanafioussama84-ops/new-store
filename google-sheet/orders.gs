@@ -37,6 +37,8 @@
  *     The log must say "Token OK". Then Deploy → Manage deployments → edit → New version → Deploy.
  *  Like Telegram, the token is then kept in the script's settings: later versions of this file
  *  can be pasted with the line left empty.
+ *  SECOND PIXEL (zanz, 1337540600747834): same steps with that pixel's own token, pasted in
+ *  META_CAPI_TOKEN_2. Every order then goes to both pixels; testMetaCapi checks both.
  *
  * Rows received before this format: in the Apps Script editor choose "fixOldRows" in the
  * function list at the top and click Run (once).
@@ -84,6 +86,9 @@ const TELEGRAM_CHAT_ID = "";
 // Meta Conversions API (setup above). Never put the token in the GitHub copy of this file.
 const META_PIXEL_ID = "2505097906522683";
 const META_CAPI_TOKEN = "";
+// Second pixel "zanz" (user, 4 Dec 2026): its own token, from its own Events Manager page
+const META_PIXEL_ID_2 = "1337540600747834";
+const META_CAPI_TOKEN_2 = "";
 
 // The token and chat ID: the ones written above (saved for next time), else the saved ones.
 function telegram_() {
@@ -410,6 +415,16 @@ function metaToken_() {
   return props.getProperty("META_CAPI_TOKEN") || "";
 }
 
+// The pixels that have a token: [{ id, token }]
+function metaPixels_() {
+  const props = PropertiesService.getScriptProperties();
+  if (META_CAPI_TOKEN_2) props.setProperty("META_CAPI_TOKEN_2", META_CAPI_TOKEN_2);
+  return [
+    { id: META_PIXEL_ID, token: metaToken_() },
+    { id: META_PIXEL_ID_2, token: props.getProperty("META_CAPI_TOKEN_2") || "" },
+  ].filter((x) => x.token);
+}
+
 function sha256_(s) {
   return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(s), Utilities.Charset.UTF_8)
     .map((b) => ((b + 256) % 256).toString(16).padStart(2, "0")).join("");
@@ -455,30 +470,37 @@ function metaPurchaseBody_(o, testCode) {
   return body;
 }
 
-function postToMeta_(body) {
-  return UrlFetchApp.fetch("https://graph.facebook.com/v21.0/" + META_PIXEL_ID + "/events?access_token=" + encodeURIComponent(metaToken_()), {
+function postToMeta_(body, px) {
+  px = px || { id: META_PIXEL_ID, token: metaToken_() };
+  return UrlFetchApp.fetch("https://graph.facebook.com/v21.0/" + px.id + "/events?access_token=" + encodeURIComponent(px.token), {
     method: "post", contentType: "application/json", payload: JSON.stringify(body), muteHttpExceptions: true,
   });
 }
 
 // Sends the order to Meta. A failure here never loses the order (the row is already saved).
 function sendMetaPurchase_(o) {
-  if (!metaToken_() || !o.number) return;
-  try {
-    const res = postToMeta_(metaPurchaseBody_(o));
-    if (res.getResponseCode() !== 200) console.error("Meta CAPI: " + res.getContentText());
-  } catch (err) {
-    console.error("Meta CAPI: " + err);
+  if (!o.number) return;
+  for (const px of metaPixels_()) {
+    try {
+      const res = postToMeta_(metaPurchaseBody_(o), px);
+      if (res.getResponseCode() !== 200) console.error("Meta CAPI " + px.id + ": " + res.getContentText());
+    } catch (err) {
+      console.error("Meta CAPI " + px.id + ": " + err);
+    }
   }
 }
 
 // Run by hand (setup step 3): checks the token with a test event (shown only in "Test events",
 // not counted as a purchase).
 function testMetaCapi() {
-  if (!metaToken_()) return console.log("Paste the token in META_CAPI_TOKEN first, then run this again.");
+  const pixels = metaPixels_();
+  if (!pixels.length) return console.log("Paste the token in META_CAPI_TOKEN (and META_CAPI_TOKEN_2) first, then run this again.");
   const o = { number: "TEST", country: "El Salvador", total: 1, product: { id: "test", qty: 1 }, customer: { fullName: "Test", phone: "+503 70000000" } };
-  const res = postToMeta_(metaPurchaseBody_(o, "TEST12345"));
-  console.log(res.getResponseCode() === 200 ? "✅ Token OK: " + res.getContentText() : "❌ " + res.getContentText());
+  for (const px of pixels) {
+    const res = postToMeta_(metaPurchaseBody_(o, "TEST12345"), px);
+    console.log(px.id + (res.getResponseCode() === 200 ? " ✅ Token OK: " + res.getContentText() : " ❌ " + res.getContentText()));
+  }
+  if (!META_CAPI_TOKEN_2 && !PropertiesService.getScriptProperties().getProperty("META_CAPI_TOKEN_2")) console.log("Pixel " + META_PIXEL_ID_2 + ": no token yet (META_CAPI_TOKEN_2).");
 }
 
 // Run by hand (setup step 4) to check your phone rings.
