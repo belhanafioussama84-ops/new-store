@@ -1913,6 +1913,76 @@ const PRODUCTS = [
       { q: "¿Cómo la limpio?", a: "Viene con una funda suave que se quita y se lava, así la mantienes siempre limpia." },
     ],
   },
+  {
+    id: "foldbag",
+    // Guatemala only (user, 4 Dec 2026): prices in quetzales, Q289 for one (user), 2 for Q499 (user chose it).
+    // The user's 4 photos, kept as they are (webp).
+    name: "FoldBag Bolso Plegable Portátil",
+    sku: "LD-P-8307804", // LatinDrop Guatemala SKU (user)
+    countries: ["gt"],
+    category: "Accessories",
+    price: 289,
+    oldPrice: null,
+    rating: 4.8,
+    reviews: 0,
+    badge: "New",
+    icon: "👜",
+    image: "images/foldbag-main.webp",
+    squarePhotos: true,
+    images: ["images/foldbag-main.webp", "images/foldbag-hombro.webp", "images/foldbag-espejo.webp", "images/foldbag-calle.webp"],
+    description: "Un bolso de hombro grande, ligero y suave, en color negro con detalle dorado. Se dobla para llevarlo siempre contigo y lo abres cuando lo necesitas.",
+    offers: [
+      { qty: 1, price: 289, label: "1 bolso" },
+      { qty: 2, price: 499, label: "2 bolsos · Para ti y para regalar", tag: "Best value" },
+    ],
+    layout: "story",
+    timeline: [1, 1, 3],
+    headline: "El bolso que cabe todo y se dobla cuando no lo usas",
+    subheadline: "FoldBag: bolso de hombro grande, ligero y plegable. Negro con detalle dorado, combina con todo.",
+    inBox: ["1 FoldBag bolso plegable (negro)"],
+    problem: {
+      title: "¿Tu bolso nunca alcanza?",
+      text: "Sales con tu bolso de siempre y al final del día llevas cosas en la mano: la compra, el suéter, el agua. Y un bolso grande pesa y ocupa espacio cuando no lo usas.",
+    },
+    solution: {
+      title: "Grande cuando lo necesitas, pequeño cuando no",
+      text: "FoldBag es ligero y suave: lo llevas al hombro con todo lo del día, y cuando no lo usas lo doblas y lo guardas.",
+    },
+    benefits: [
+      { icon: "👜", title: "Espacioso", text: "Cabe lo del día: cartera, agua, suéter, compras." },
+      { icon: "🪶", title: "Ligero", text: "Tela suave y liviana, no pesa en el hombro." },
+      { icon: "📦", title: "Plegable", text: "Se dobla y ocupa poco espacio cuando no lo usas." },
+      { icon: "✨", title: "Elegante", text: "Negro con solapa y detalle dorado, combina con todo." },
+    ],
+    sections: [
+      {
+        image: "images/foldbag-hombro.webp",
+        title: "Cómodo al hombro",
+        text: "Asa ancha que se apoya bien en el hombro. El bolso toma la forma de lo que llevas, sin ser rígido.",
+      },
+      {
+        image: "images/foldbag-espejo.webp",
+        title: "Para el día a día o para salir",
+        text: "Negro y sencillo: va con jeans, con vestido o con ropa de oficina. Llevas tus cosas y te queda espacio.",
+      },
+      {
+        image: "images/foldbag-calle.webp",
+        title: "Siempre contigo",
+        text: "Al trabajo, de compras o de paseo. Cuando ya no lo necesitas, lo doblas y lo guardas.",
+      },
+    ],
+    specs: {
+      "Tipo": "Bolso de hombro plegable",
+      "Color": "Negro con detalle dorado",
+      "Material": "Tela ligera y suave",
+    },
+    faq: [
+      { q: "¿De qué color es?", a: "Te llega en color negro, con solapa negra y detalle dorado." },
+      { q: "¿Es pesado?", a: "No. Es de tela ligera y suave, y se dobla cuando no lo usas." },
+      { q: "¿Cómo pago?", a: "Pagas en efectivo cuando recibes tu pedido. No necesitas tarjeta." },
+      { q: "¿Cuánto tarda en llegar?", a: "Entre 1 y 3 días hábiles, según tu departamento. El envío es gratis." },
+    ],
+  },
 ];
 
 // A link to a product sold in other countries only (e.g. an ad link without &country=lb, opened
