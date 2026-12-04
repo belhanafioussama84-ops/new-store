@@ -220,10 +220,13 @@ const Shop = (() => {
   });
 })();
 
-/* Meta (Facebook) Pixel — ID in STORE.metaPixel, plus STORE.morePixels (every country) and STORE.countryPixels for the visitor's country.
+/* Meta (Facebook) Pixel — ID in STORE.metaPixel (or the product's own, STORE.productPixels), plus STORE.countryPixels for the visitor's country.
    Every event goes to all of them. Pixel.track() does nothing without an ID. */
 const Pixel = (() => {
-  const ids = [STORE.metaPixel, ...(STORE.morePixels || []), ...((STORE.countryPixels || {})[COUNTRY.id] || [])]
+  // A product with its own pixels (STORE.productPixels): its page (?id=) and its thank-you page (?p=)
+  const q = new URLSearchParams(location.search);
+  const own = (STORE.productPixels || {})[q.get("id") || q.get("p") || ""];
+  const ids = [...(own?.length ? own : [STORE.metaPixel]), ...((STORE.countryPixels || {})[COUNTRY.id] || [])]
     .map((x) => String(x || "").replace(/\D/g, "")).filter(Boolean);
   const id = ids[0];
   if (id) {

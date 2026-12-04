@@ -25,8 +25,13 @@ const STORE = {
   // Events sent: PageView (every page), ViewContent (product page),
   // InitiateCheckout (order button), Purchase (thank-you page, once per order).
   metaPixel: "2505097906522683",
-  // More pixels on every page of every country, same events (user, 4 Dec 2026)
-  morePixels: ["1337540600747834"],
+  // A different pixel for a product (user, 4 Dec 2026): its page and its thank-you page send their
+  // events ONLY to the pixels written here, not to metaPixel above. Put metaPixel in the list too
+  // to keep both. Products not written here use metaPixel. One line per product, e.g.:
+  //   "foldbag": ["1337540600747834"],
+  //   "creatina-mujer": ["1337540600747834", "2505097906522683"],
+  productPixels: {
+  },
   // Extra pixels for one country only (e.g. a partner's pixel): they get the same events,
   // only when the visitor is in that country. tz: Yasse's pixel.
   countryPixels: { tz: ["1652578138950300"] },
