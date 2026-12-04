@@ -822,6 +822,7 @@
     $("#region").replaceWith(inp);
   } else $("#regionField").remove();
   if (!COUNTRY.landmark) $("#landmarkField").remove();
+  if (COUNTRY.noAddress) $("#address").closest(".field").remove(); // Guatemala: departamento, municipio and zona only
   if (!COUNTRY.zone) $("#zoneField").remove(); // Guatemala: Zona / aldea (LatinDrop "Zone / village")
   // COUNTRY.zones: the zones of each municipio (LatinDrop names), a list filled once the municipio is
   // chosen. If the file can't be loaded, the customer types the zone instead.

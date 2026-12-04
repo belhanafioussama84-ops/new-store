@@ -122,8 +122,10 @@ const COUNTRIES = {
     upsell: false,
     // Order form: "Zona / aldea" field (a list from "zones" below), for the "Zone / village" column of LatinDrop Guatemala
     zone: true,
-    // Like LatinDrop's own Guatemala form: "Punto de referencia (opcional)", and lists with a search box
-    landmark: "optional",
+    // Lists with a search box, like LatinDrop's own Guatemala form. No "Dirección completa" and no
+    // "Punto de referencia" (user, 4 Dec 2026): the sheet's Adresse gets "Municipio, Departamento, Zona".
+    // To bring them back: landmark: "optional" and delete noAddress.
+    noAddress: true,
     searchLists: true,
     // Order form drawn like the user's "formulario-cod-gt" file (4 Dec 2026): white card, "Completa tu pedido",
     // labels above rounded boxes with line icons, +502 in the phone box, coral "Completar pedido", 3 trust tiles
