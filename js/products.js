@@ -1956,21 +1956,27 @@ const PRODUCTS = [
       { icon: "📦", title: "Plegable", text: "Se dobla y ocupa poco espacio cuando no lo usas." },
       { icon: "✨", title: "Elegante", text: "Negro con solapa y detalle dorado, combina con todo." },
     ],
+    // The user's 4 ad images (German), translated to Spanish on the image (4 Dec 2026), in place of the photos
     sections: [
       {
-        image: "images/foldbag-hombro.webp",
-        title: "Cómodo al hombro",
-        text: "Asa ancha que se apoya bien en el hombro. El bolso toma la forma de lo que llevas, sin ser rígido.",
+        image: "images/foldbag-plegado.jpg",
+        title: "Cabe en tu mano",
+        text: "Doblado es del tamaño de un estuche pequeño con gancho. Lo abres y tienes un bolso grande para tus compras, viajes y el día a día.",
       },
       {
-        image: "images/foldbag-espejo.webp",
-        title: "Para el día a día o para salir",
-        text: "Negro y sencillo: va con jeans, con vestido o con ropa de oficina. Llevas tus cosas y te queda espacio.",
+        image: "images/foldbag-detalles.jpg",
+        title: "Detalles pensados para ti",
+        text: "Se dobla en segundos, es ligero y resistente, tiene gancho para tus llaves y mucho espacio por dentro.",
       },
       {
-        image: "images/foldbag-calle.webp",
-        title: "Siempre contigo",
-        text: "Al trabajo, de compras o de paseo. Cuando ya no lo necesitas, lo doblas y lo guardas.",
+        image: "images/foldbag-compras.jpg",
+        title: "Siempre listo",
+        text: "Ya no cargas las compras en los brazos: sacas tu bolso, lo abres y lo llevas al hombro.",
+      },
+      {
+        image: "images/foldbag-usos.jpg",
+        title: "Un bolso, muchos usos",
+        text: "Para el súper, los viajes, el trabajo y el día a día.",
       },
     ],
     specs: {
