@@ -726,6 +726,7 @@
     // buyText: the reference page's own button words (e.g. "¡PIDE AHORA Y PAGA AL RECIBIR! 🚛")
     const label = buyText ? T(buyText) : T("Order now · {price}", { price: fmt(offer().price) });
     ["#submitBtn", "#sticky", "#closingOrder"].forEach((s) => { $(s).textContent = label; });
+    if (COUNTRY.codForm) $("#sticky").innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.6 11h11L21 8H6.2"/></svg>Completar pedido · ${esc(fmt(offer().price))}`;
     if (COUNTRY.codForm) $("#submitBtn").innerHTML = `<span class="cf-row"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.6 11h11L21 8H6.2"/></svg>Completar pedido</span><i>Total ${esc(fmt(offer().price))} · pagas al recibir</i>`;
     else if (p.darkForm && !buyText) $("#submitBtn").innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg> ${esc(T("Complete order"))}`;
   };
@@ -1051,8 +1052,16 @@
     if (t) showImage(Number(t.dataset.img));
   });
 
-  // Sticky button (phones): hidden while the order form is on screen.
-  if ("IntersectionObserver" in window) {
+  // codForm (Guatemala, user 4 Dec 2026): the button always stays at the bottom of the screen, on
+  // phones and computers. Tapped while the form is on screen, it sends the order; otherwise it goes to the form.
+  if (COUNTRY.codForm) {
+    document.body.classList.add("has-sticky");
+    $("#sticky").classList.add("is-visible");
+    $("#sticky").addEventListener("click", (e) => {
+      const r = $("#orderForm").getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0) { e.preventDefault(); $("#submitBtn").click(); }
+    });
+  } else if ("IntersectionObserver" in window) {
     document.body.classList.add("has-sticky");
     new IntersectionObserver(([en]) => {
       $("#sticky").classList.toggle("is-visible", !en.isIntersecting);
