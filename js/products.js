@@ -125,6 +125,10 @@ const COUNTRIES = {
     // Like LatinDrop's own Guatemala form: "Punto de referencia (opcional)", and lists with a search box
     landmark: "optional",
     searchLists: true,
+    // Order form drawn like the user's "formulario-cod-gt" file (4 Dec 2026): white card, "Completa tu pedido",
+    // labels above rounded boxes with line icons, +502 in the phone box, coral "Completar pedido", 3 trust tiles
+    // (js/landing.js codForm, css/product.css body.form-cod)
+    codForm: true,
     // Products of El Salvador ("countries": ["sv"]) are sold here too. Their price in quetzales:
     // the product's "gt" part (gt: { price, offers }) when it has one, else the dollar price × usdRate,
     // rounded up to the next Q..9 (e.g. $36.99 → Q289). To confirm with the user.

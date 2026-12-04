@@ -726,7 +726,8 @@
     // buyText: the reference page's own button words (e.g. "¡PIDE AHORA Y PAGA AL RECIBIR! 🚛")
     const label = buyText ? T(buyText) : T("Order now · {price}", { price: fmt(offer().price) });
     ["#submitBtn", "#sticky", "#closingOrder"].forEach((s) => { $(s).textContent = label; });
-    if (p.darkForm && !buyText) $("#submitBtn").innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg> ${esc(T("Complete order"))}`;
+    if (COUNTRY.codForm) $("#submitBtn").innerHTML = `<span class="cf-row"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.6 11h11L21 8H6.2"/></svg>Completar pedido</span><i>Total ${esc(fmt(offer().price))} · pagas al recibir</i>`;
+    else if (p.darkForm && !buyText) $("#submitBtn").innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg> ${esc(T("Complete order"))}`;
   };
 
   $("#offers").addEventListener("change", (e) => {
@@ -787,7 +788,7 @@
   // from that departamento's list (COUNTRY.municipios in js/products.js).
   if (COUNTRY.regions && COUNTRY.municipios) {
     Shop.fillRegions($("#region"));
-    if (p.darkForm) $("#region").options[0].textContent = T("Region");
+    if (p.darkForm && !COUNTRY.codForm) $("#region").options[0].textContent = T("Region");
     const sel = document.createElement("select");
     sel.id = "city"; sel.name = "city"; sel.required = true;
     $("#city").replaceWith(sel);
@@ -927,7 +928,48 @@
 
   // darkForm: the order form like the user's screenshot. Labels in capitals with a pink dot, each
   // placeholder repeats its label, line icons, WhatsApp logo for the phone (css/glam.css).
-  if (p.darkForm) {
+  // codForm (Guatemala): the form like the user's "formulario-cod-gt" file
+  if (COUNTRY.codForm) {
+    document.body.classList.add("form-cod");
+    const svg = (d, w = 18) => `<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    const fields = {
+      fullName: ["Nombre y apellidos", svg('<path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/>'), "Nombre y apellidos"],
+      phone: ["Teléfono", `<b class="cf-cc">+${COUNTRY.dial}</b>`, "5555 1234"],
+      region: ["Departamento", svg('<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/>')],
+      city: ["Municipio", svg('<path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>')],
+      zone: ["Zona / aldea", svg('<path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M10 21v-6h4v6"/>'), "Zona 10, o nombre de la aldea"],
+      address: ["Dirección completa", svg('<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/>'), "Calle, número, zona, colonia o aldea"],
+      landmark: ["Punto de referencia", svg('<path d="M4 22V4M4 4h12l-2 4 2 4H4"/>'), "Color de la casa, tienda cercana…"],
+    };
+    for (const [id, [label, icon, holder]] of Object.entries(fields)) {
+      const el = $("#" + id);
+      if (!el) continue;
+      el.closest(".field").querySelector("label").innerHTML = `${esc(label)} ${el.required ? "<b>*</b>" : '<small class="opt">(opcional)</small>'}`;
+      el.closest(".input").querySelector("span").innerHTML = icon;
+      if (holder) el.placeholder = holder;
+    }
+    $("#phone").autocomplete = "tel-national";
+    $("#phone").closest(".field").querySelector(".hint")?.remove();
+    // Picker lists: the search box gets the line magnifier (the arrow is drawn in css)
+    document.querySelectorAll("#order .pick__q span").forEach((s) => { s.innerHTML = svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', 17); });
+    // Top of the box: "Completa tu pedido"
+    $("#order").insertAdjacentHTML("afterbegin", '<div class="cf-head"><h2>Completa tu pedido</h2><p>Pagas cuando recibes. Sin tarjeta de crédito.</p></div>');
+    $("#order .order__step h2").textContent = "Elige tu oferta";
+    // Under the button: 3 tiles instead of the note, the trust line and the "Secure checkout" box
+    $("#orderForm .order__note")?.remove();
+    const tiles = document.createElement("div");
+    tiles.className = "cf-trust";
+    tiles.innerHTML = [
+      [svg('<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>', 20), "Pagas al recibir"],
+      [svg('<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="m4 4 16 16"/>', 20), "Sin tarjeta"],
+      [svg('<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>', 20), "Entrega a domicilio"],
+    ].map(([i, t]) => `<div>${i}${t}</div>`).join("");
+    $("#orderForm .order__trust")?.replaceWith(tiles);
+    $("#order .secure")?.remove();
+    renderButton();
+  }
+
+  if (p.darkForm && !COUNTRY.codForm) {
     document.body.classList.add("form-dark");
     const svg = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
     const down = svg('<path d="m6 9 6 6 6-6"/>');
