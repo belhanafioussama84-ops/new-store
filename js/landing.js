@@ -794,13 +794,13 @@
     $("#city").replaceWith(sel);
     // No departamento chosen yet: the list has every municipio, grouped by departamento, and picking
     // one fills the departamento too (the customer often taps Ciudad first: an empty list looked broken).
-    const opt = (m, d) => `<option value="${esc(m)}" data-dept="${esc(d)}">${esc(m)}</option>`;
+    const opt = (m, d) => `<option value="${esc(m)}" data-dept="${esc(d)}">${esc(COUNTRY.shown?.[m] || m)}</option>`;
     const fill = () => {
       const dept = $("#region").value;
       const list = COUNTRY.municipios[dept];
       sel.innerHTML = `<option value="">${esc(T("City / municipality"))}</option>` + (list
         ? list.map((m) => opt(m, dept)).join("")
-        : Object.entries(COUNTRY.municipios).map(([d, ms]) => `<optgroup label="${esc(d)}">${ms.map((m) => opt(m, d)).join("")}</optgroup>`).join(""));
+        : Object.entries(COUNTRY.municipios).map(([d, ms]) => `<optgroup label="${esc(COUNTRY.shown?.[d] || d)}">${ms.map((m) => opt(m, d)).join("")}</optgroup>`).join(""));
     };
     $("#region").addEventListener("change", () => { fill(); if (sel.closest(".has-error")) setError(sel, ""); });
     sel.addEventListener("change", () => {
@@ -895,7 +895,7 @@
       const all = opts();
       hits = all.filter((o) => fold(o.text).includes(t));
       const shown = hits.slice(0, 80);
-      ul.innerHTML = shown.map((o, k) => `<li role="option" data-k="${k}" aria-selected="${o.selected}">${esc(o.text)}${o.dataset.dept && !$("#region").value ? ` <small>· ${esc(o.dataset.dept)}</small>` : ""}</li>`).join("");
+      ul.innerHTML = shown.map((o, k) => `<li role="option" data-k="${k}" aria-selected="${o.selected}">${esc(o.text)}${o.dataset.dept && !$("#region").value ? ` <small>· ${esc(COUNTRY.shown?.[o.dataset.dept] || o.dataset.dept)}</small>` : ""}</li>`).join("");
       pop.querySelector(".pick__note").textContent = hits.length > shown.length
         ? T("{n} of {all} · type to search", { n: shown.length, all: hits.length }) : T("{n} of {all}", { n: hits.length, all: all.length });
     };

@@ -46,7 +46,7 @@ const Shop = (() => {
 
   function fillRegions(select) {
     select.innerHTML = `<option value="">${T("Select your region")}</option>` +
-      (COUNTRY.regions || REGIONS).map((r) => `<option value="${esc(r)}">${esc(r)}</option>`).join("");
+      (COUNTRY.regions || REGIONS).map((r) => `<option value="${esc(r)}">${esc(COUNTRY.shown?.[r] || r)}</option>`).join("");
   }
 
   function normalizePhone(raw) {

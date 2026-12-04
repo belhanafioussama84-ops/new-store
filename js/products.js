@@ -152,6 +152,13 @@ const COUNTRIES = {
     // zones in the template, so their "Zona / aldea" list offers the municipio itself). The zones of each
     // municipio ("Zona / aldea" list of the order form) are in js/gt-zones.json, loaded by js/landing.js.
     zones: "js/gt-zones.json",
+    // Names the customer SEES in the lists, written like the user's own list (4 Dec 2026). The value sent
+    // to the sheet stays the template spelling on the left, so the LatinDrop import still accepts it.
+    shown: {
+      "Solola": "Sololá", "Panzos": "Panzós", "Lívingston": "Livingston", "Rio Blanco": "Río Blanco", "Rio Hondo": "Río Hondo",
+      "San Pédro Jocopilas": "San Pedro Jocopilas", "San Rafael Pétzal": "San Rafael Petzal", "Santa Lucia La Reforma": "Santa Lucía La Reforma",
+      "Palestina de los Altos": "Palestina de Los Altos", "San Francisco la Unión": "San Francisco La Unión", "San Rafael Pie de la Cuesta": "San Rafael Pie de La Cuesta",
+    },
     municipios: {
       "Guatemala": ["Guatemala", "Amatitlán", "Chinautla", "Chuarrancho", "Fraijanes", "Mixco", "Palencia", "San José del Golfo", "San José Pinula", "San Juan Sacatepéquez", "San Miguel Petapa", "San Pedro Ayampuc", "San Pedro Sacatepéquez", "San Raymundo", "Santa Catarina Pinula", "Villa Canales", "Villa Nueva"],
       "Alta Verapaz": ["Chahal", "Chisec", "Cobán", "Fray Bartolomé de Las Casas", "Lanquín", "Panzos", "Raxruhá", "San Cristóbal Verapaz", "San Juan Chamelco", "San Pedro Carchá", "Santa Catalina La Tinta", "Santa Cruz Verapaz", "Santa María Cahabón", "Senahú", "Tactic", "Tamahú", "Tucurú"],
