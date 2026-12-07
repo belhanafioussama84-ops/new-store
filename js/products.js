@@ -1962,7 +1962,7 @@ const PRODUCTS = [
     // The user's 4 ad images (German), translated to Spanish on the image (4 Dec 2026), in place of the photos
     sections: [
       {
-        image: "images/foldbag-plegado.jpg",
+        image: "images/foldbag-plegado-negro.jpg",
         title: "Cabe en tu mano",
         text: "Doblado es del tamaño de un estuche pequeño con gancho. Lo abres y tienes un bolso grande para tus compras, viajes y el día a día.",
       },
