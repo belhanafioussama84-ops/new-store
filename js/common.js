@@ -100,7 +100,8 @@ const Shop = (() => {
       country: COUNTRY.name,
       currency: COUNTRY.currency,
       // The name goes in the REF column of the sheet, with the product's SKU when it has one
-      product: { id: p.id, name: p.sku ? `${p.name} (${p.sku})` : p.name, sku: p.sku || "", price: p.price, qty },
+      // (sheetName: the supplier's name for it in that country, the page keeps its own name)
+      product: { id: p.id, name: p.sku ? `${p.sheetName || p.name} (${p.sku})` : p.sheetName || p.name, sku: p.sku || "", price: p.price, qty },
       total,
       shipping: 0,
       payment: "Cash on Delivery",

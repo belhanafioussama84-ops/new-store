@@ -631,7 +631,7 @@ const PRODUCTS = [
     name: "Masajeador de Pies EMS",
     sku: "LD-P-19524", // LatinDrop SKU (El Salvador tab of the sheet)
     // Guatemala: LatinDrop Guatemala's own SKU and name for this product (user, 7 Dec 2026)
-    gt: { sku: "LD-P-6878221", name: "Tapete Electroestimulador Muscular" },
+    gt: { sku: "LD-P-6878221", sheetName: "Tapete Electroestimulador Muscular" }, // sheetName: in the sheet only, the page is the same as El Salvador
     countries: ["sv"],
     category: "Health & comfort",
     price: 36.99, // user's price; 2 and 3 pieces are my suggestion
