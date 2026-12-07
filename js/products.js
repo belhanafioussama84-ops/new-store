@@ -631,7 +631,12 @@ const PRODUCTS = [
     name: "Masajeador de Pies EMS",
     sku: "LD-P-19524", // LatinDrop SKU (El Salvador tab of the sheet)
     // Guatemala: LatinDrop Guatemala's own SKU and name for this product (user, 7 Dec 2026)
-    gt: { sku: "LD-P-6878221", sheetName: "Tapete Electroestimulador Muscular" }, // sheetName: in the sheet only, the page is the same as El Salvador
+    // sheetName: in the sheet only, the page is the same as El Salvador. Price Q245 (user, 7 Dec 2026); 2 and 3 pieces are my suggestion
+    gt: {
+      sku: "LD-P-6878221", sheetName: "Tapete Electroestimulador Muscular",
+      price: 245,
+      offers: [{ qty: 1, price: 245 }, { qty: 2, price: 419, tag: "Best value" }, { qty: 3, price: 569 }],
+    },
     countries: ["sv"],
     category: "Health & comfort",
     price: 36.99, // user's price; 2 and 3 pieces are my suggestion
