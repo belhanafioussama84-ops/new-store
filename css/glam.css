@@ -265,3 +265,4 @@ body.gl-bf .gallery__main::after { content: "BLACK FRIDAY"; position: absolute; 
 .gl-bf .gl-eye--dark { background: rgba(245, 197, 66, .12); border-color: rgba(245, 197, 66, .5); color: var(--gl-bf-gold); }
 .gl-bf .gl-light { background: #f6f3ee; }
 .gl-bf .gl-final__box { background: radial-gradient(400px 200px at 50% 0%, rgba(245, 197, 66, .3), transparent 70%), var(--gl-dark); border: 2px solid var(--gl-bf-gold); }
+body.form-dark .ck-note { color: #d8d2f5; }

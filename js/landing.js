@@ -57,7 +57,7 @@
   }
   // Extra badges for this product only, e.g. "🎁 Gift box included"
   (p.perks || []).forEach((text) => {
-    $(".buy__perks").insertAdjacentHTML("beforeend", `<li>${esc(T(text))}</li>`);
+    $(".buy__perks").insertAdjacentHTML("beforeend", `<li data-own>${esc(T(text))}</li>`);
   });
 
   // Delivery timeline with real dates, for products with "timeline": [ship days, delivery from, delivery to]
@@ -1067,6 +1067,33 @@
     new IntersectionObserver(([en]) => {
       $("#sticky").classList.toggle("is-visible", !en.isIntersecting);
     }).observe($("#order"));
+  }
+
+  /* ---------- Under the order button: one clean block ---------- */
+  // Before, "pay on delivery / we call / free delivery" came 3 to 4 times around the button (note,
+  // trust line, "Secure checkout" box, chips under the price). Now: the one-line note, then 3 tiles.
+  // Guatemala's form (codForm) already has its own tiles. A product with trustRow keeps its own row.
+  if (!COUNTRY.codForm) {
+    $("#order .secure")?.remove();
+    if ($(".ck-note")) $("#orderForm .order__note")?.remove();
+    const perks = $(".buy__perks");
+    if (perks) {
+      perks.querySelectorAll("li:not([data-own])").forEach((li) => li.remove());
+      if (!perks.children.length) perks.remove();
+    }
+    const trust = $("#orderForm .order__trust");
+    if ($(".zn-trust")) trust?.remove();
+    else if (trust) {
+      const icon = (d) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+      const tiles = document.createElement("div");
+      tiles.className = "trust-tiles";
+      tiles.innerHTML = [
+        [icon('<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>'), "Pay on delivery"],
+        [icon('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>'), "We call to confirm"],
+        [icon('<path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"/><path d="M3 21v-5h5"/>'), "30-day replacement"],
+      ].map(([i, t]) => `<div>${i}<span>${esc(T(t))}</span></div>`).join("");
+      trust.replaceWith(tiles);
+    }
   }
 
   /* ---------- Videos below the first screen ---------- */
