@@ -83,7 +83,7 @@
     // An .mp4 in "images" plays as a silent looping video (its .jpg is shown while it loads)
     $("#galleryMain").innerHTML = /\.mp4$/i.test(images[i])
       ? `<video src="${esc(images[i])}" poster="${esc(images[i].replace(/\.mp4$/i, ".jpg"))}" autoplay muted loop playsinline preload="metadata"></video>`
-      : `<img src="${esc(images[i])}" alt="${esc(p.name)}"
+      : `<img src="${esc(images[i])}" alt="${esc(p.name)}" fetchpriority="high"
       onerror="this.parentElement.classList.add('is-empty'); this.parentElement.textContent = '${esc(p.icon || "")}';" />`;
     document.querySelectorAll(".thumb").forEach((t) => t.classList.toggle("is-active", Number(t.dataset.img) === i));
     $("#galleryCount").textContent = `${i + 1} / ${images.length}`;
@@ -121,7 +121,7 @@
   // An .mp4 "image" plays as a silent looping video (much lighter than a GIF);
   // the .jpg with the same name is shown while it loads.
   const media = (s) => /\.mp4$/i.test(s.image)
-    ? `<video src="${esc(s.image)}" poster="${esc(s.image.replace(/\.mp4$/i, ".jpg"))}" autoplay muted loop playsinline preload="metadata" aria-label="${esc(T(s.title))}"></video>`
+    ? `<video src="${esc(s.image)}" poster="${esc(s.image.replace(/\.mp4$/i, ".jpg"))}" muted loop playsinline preload="none" data-lazy aria-label="${esc(T(s.title))}"></video>`
     : `<img src="${esc(s.image)}" alt="${esc(T(s.title))}" loading="lazy" onerror="this.remove()" />`;
   if (p.layout === "simple") {
     // layout: "simple" — like the big COD shops: 3 trust icons under the title, the order form
@@ -205,7 +205,7 @@
         ${b.images.map((src) => `<img src="${esc(src)}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()" />`).join("")}
       </div></section>` : ""}
       ${p.video ? `<section class="wrap rt-video"><h2>${E(p.video.title)}</h2>
-        <video src="${esc(p.video.src)}" poster="${esc(p.video.src.replace(/\.mp4$/i, ".jpg"))}" autoplay muted loop playsinline preload="metadata" aria-label="${E(p.video.title)}"></video>
+        <video src="${esc(p.video.src)}" poster="${esc(p.video.src.replace(/\.mp4$/i, ".jpg"))}" muted loop playsinline preload="none" data-lazy aria-label="${E(p.video.title)}"></video>
       </section>` : ""}
       ${c ? `<section class="wrap rt-compare">
         <p class="rt-eye">${E(c.eyebrow)}</p><h2>${E(c.title)}</h2>
@@ -442,7 +442,7 @@
     if (p.trustRow) $("#orderForm").insertAdjacentHTML("afterend", `
       <ul class="zn-trust">${p.trustRow.map(([i, t, x]) => `<li><span>${esc(i)}</span><strong>${E(t)}</strong><small>${E(x)}</small></li>`).join("")}</ul>`);
     const pic = (src, alt = "") => /\.mp4$/i.test(src)
-      ? `<video src="${esc(src)}" poster="${esc(src.replace(/\.mp4$/i, ".jpg"))}" autoplay muted loop playsinline preload="metadata"></video>`
+      ? `<video src="${esc(src)}" poster="${esc(src.replace(/\.mp4$/i, ".jpg"))}" muted loop playsinline preload="none" data-lazy></video>`
       : `<img src="${esc(src)}" alt="${E(alt)}" loading="lazy" onerror="this.remove()" />`;
     const cta = () => `<div class="pr-cta"><a href="#order" class="pr-btn">🛒 ${E(p.ctaText || "Lo quiero · Pago al recibir")}</a>${p.ctaNote ? `<small>${E(p.ctaNote)}</small>` : ""}</div>`;
     const block = (b) => {
@@ -1068,6 +1068,20 @@
       $("#sticky").classList.toggle("is-visible", !en.isIntersecting);
     }).observe($("#order"));
   }
+
+  /* ---------- Videos below the first screen ---------- */
+  // A few MB each: they start loading only when the customer scrolls near them, play while on
+  // screen and pause off it. Videos added later are caught too. The gallery video plays at once.
+  const near = "IntersectionObserver" in window && new IntersectionObserver((ens) => ens.forEach((en) => {
+    const v = en.target;
+    if (en.isIntersecting) { v.preload = "auto"; v.play().catch(() => {}); } else if (!v.paused) v.pause();
+  }), { rootMargin: "300px 0px" });
+  const watchVideos = () => document.querySelectorAll("video[data-lazy]").forEach((v) => {
+    v.removeAttribute("data-lazy");
+    if (near) near.observe(v); else { v.preload = "metadata"; v.autoplay = true; v.play().catch(() => {}); }
+  });
+  watchVideos();
+  new MutationObserver(watchVideos).observe(document.body, { childList: true, subtree: true });
 
   /* ---------- Init ---------- */
   // The order button is disabled in the HTML until this script runs (slow connections)

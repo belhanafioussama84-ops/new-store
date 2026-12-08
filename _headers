@@ -1,0 +1,5 @@
+# Cloudflare: how long phones keep files before asking again.
+# Photos and videos: 1 day (a photo changed with the same name shows up within a day; to show it at
+# once, give it a new name). Pages, CSS and JS are not listed: always checked, so changes show at once.
+/images/*
+  Cache-Control: public, max-age=86400
