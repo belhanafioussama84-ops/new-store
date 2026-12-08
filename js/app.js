@@ -115,7 +115,7 @@
         <div class="svc__body">
           <h3>${esc(p.name)}</h3>
           <p class="svc__price"><strong>${fmt(p.price)}</strong></p>
-          <p class="svc__pack">🚚 Envío gratis · Pagas al recibir</p>
+          <p class="svc__pack">🚚 Envío gratis</p>
           <span class="svc__btn">Ver oferta</span>
         </div>
       </a>`;
