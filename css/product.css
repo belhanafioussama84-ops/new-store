@@ -590,6 +590,11 @@ body.layout-story .sticky { min-height: 58px; font-size: 1.12rem; font-weight: 8
 .st-warn { margin-top: 2rem; padding: .25rem 1.25rem 1rem; border-radius: 16px; background: #fff8e6; border: 1px solid #f3d27a; }
 .st-warn .st-h { margin-top: 1rem; color: #b45309; }
 .st-warn p { color: #6b5323 !important; font-size: .98rem !important; }
+.st-reviews { display: grid; gap: 12px; margin: 0 0 1.5rem; text-align: left; }
+.st-reviews article { padding: 14px 16px; border-radius: 14px; background: #f2f2f2; }
+.st-stars { color: #ffcc00; letter-spacing: 2px; }
+.st-reviews p { margin: .35rem 0; }
+.st-reviews strong { font-size: .9rem; }
 .st-specs { margin: 0 0 1rem; text-align: left; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #fff; }
 .st-specs div { display: grid; grid-template-columns: 45% 1fr; gap: .75rem; padding: .7rem 1rem; border-bottom: 1px solid var(--line); }
 .st-specs div:last-child { border-bottom: 0; }

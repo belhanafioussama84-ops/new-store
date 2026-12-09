@@ -614,6 +614,10 @@
     });
     parts.push(...extras);
     if (p.inBox?.length) parts.push(H("What's in the box"), list(p.inBox.map((x) => `<li>${esc(T(x))}</li>`)));
+    // Customer reviews (customerReviews in products.js: name, place, text, stars), above the last button
+    if (p.customerReviews?.length) parts.push(H("Opiniones de nuestros clientes"), `<div class="st-reviews">${p.customerReviews.map((x) => `
+      <article><span class="st-stars" aria-label="${x.stars || 5}/5">${"★".repeat(x.stars || 5)}${"☆".repeat(5 - (x.stars || 5))}</span>
+        <p>“${esc(T(x.text))}”</p><strong>${esc(x.name)}${x.place ? ` · <small>${esc(T(x.place))}</small>` : ""}</strong></article>`).join("")}</div>`);
     $("#story").innerHTML = `
       <section class="wrap story">
         ${parts.join("")}

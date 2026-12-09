@@ -2093,6 +2093,12 @@ const PRODUCTS = [
       "Incluye": "3 adaptadores",
       "Energía": "No necesita electricidad",
     },
+    // The 3 reviews of the user's own store gianova.cl (user: "ra diyali"), as they are there
+    customerReviews: [
+      { name: "Javiera", text: "100% recomendado!", stars: 5 },
+      { name: "Lucas", text: "Siempre compro y nunca defraudan!", stars: 5 },
+      { name: "Jesús", text: "Excelentes productos, llegan rápido!", stars: 5 },
+    ],
     faq: [
       { q: "¿Funciona con cualquier manguera?", a: "Viene con 3 adaptadores para que se ajuste a las mangueras y llaves de casa más comunes." },
       { q: "¿Necesita electricidad?", a: "No. Funciona solo con la presión del agua de tu llave." },
