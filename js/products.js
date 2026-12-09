@@ -2001,6 +2001,106 @@ const PRODUCTS = [
       { q: "¿Cuánto tarda en llegar?", a: "Entre 1 y 3 días hábiles, según tu departamento. El envío es gratis." },
     ],
   },
+  {
+    id: "hydrojet",
+    // Guatemala only (user, 9 Dec 2026): Q269 for one (user), 2 for Q469 (my suggestion).
+    // All photos + all 3 GIFs (as MP4) of gianova.cl's page, original files.
+    name: "HydroJet Pro Boquilla de Alta Presión",
+    sku: "LD-P-8307803", // LatinDrop Guatemala SKU (user)
+    countries: ["gt"],
+    category: "Home & cleaning",
+    price: 269,
+    oldPrice: null,
+    rating: 4.8,
+    reviews: 0,
+    badge: "New",
+    icon: "💦",
+    image: "images/hydrojet-main.jpg",
+    squarePhotos: true,
+    images: ["images/hydrojet-main.jpg", "images/hydrojet-antes.jpg", "images/hydrojet-usos.jpg", "images/hydrojet-pasos.jpg", "images/hydrojet-kit.jpg"],
+    description: "Una boquilla de agua para tu manguera con chorro ajustable: concentrado, abanico o neblina. Incluye adaptadores para instalarla en segundos, sin herramientas ni electricidad.",
+    offers: [
+      { qty: 1, price: 269, label: "1 boquilla" },
+      { qty: 2, price: 469, label: "2 boquillas · Para ti y para regalar", tag: "Best value" },
+    ],
+    layout: "story",
+    timeline: [1, 1, 3],
+    headline: "¡Dile adiós a las limpiezas complicadas!",
+    subheadline: "HydroJet Pro: dale a tu manguera más fuerza y lava tu carro, patio o terraza de forma mucho más práctica.",
+    inBox: ["1 boquilla HydroJet Pro", "3 adaptadores para la manguera y la llave"],
+    problem: {
+      title: "¿Limpiar te toma demasiado tiempo?",
+      text: "Lodo en el carro, manchas en el piso y en las paredes, agua que se desperdicia: con la manguera sola, limpiar cuesta mucho esfuerzo.",
+    },
+    solution: {
+      title: "Una sola boquilla, muchas soluciones",
+      text: "La pones en tu manguera, giras el cabezal y eliges el chorro que necesitas: fuerte para la suciedad difícil, abierto para lavar, suave para tus plantas.",
+    },
+    benefits: [
+      { icon: "🔄", title: "Chorro ajustable", text: "Concentrado, abanico o neblina: giras el cabezal y listo." },
+      { icon: "🔧", title: "Fácil de instalar", text: "Con adaptadores incluidos, sin herramientas." },
+      { icon: "🚗", title: "Múltiples usos", text: "Carros, motos, patios, ventanas, jardines y paredes." },
+      { icon: "⚡", title: "Sin electricidad", text: "Funciona solo con la presión de tu llave de agua." },
+    ],
+    sections: [
+      {
+        image: "images/hydrojet-chorro.mp4",
+        title: "Más fuerza en tu manguera",
+        text: "Conectas la boquilla y el agua sale con un chorro firme y parejo, listo para quitar el polvo y el lodo.",
+      },
+      {
+        image: "images/hydrojet-antes.jpg",
+        title: "Antes y después",
+        text: "Tu carro lleno de lodo queda limpio sin tallar tanto. Giras el cabezal y eliges el chorro según lo que vas a lavar.",
+        list: ["Concentrado: suciedad difícil", "Abanico: limpieza general", "Neblina: riego de plantas"],
+      },
+      {
+        image: "images/hydrojet-mano.mp4",
+        title: "Diseño resistente y práctico",
+        text: "Cuerpo negro con conector dorado: ligera en la mano, resistente y reutilizable.",
+      },
+      {
+        image: "images/hydrojet-usos.jpg",
+        title: "Una sola boquilla, múltiples usos",
+        text: "Ahorra tiempo y esfuerzo, y usa el agua mejor. Ideal para diferentes superficies.",
+        list: ["Autos y motos", "Patios y terrazas", "Ventanas y cristales", "Jardines y plantas", "Paredes y exteriores"],
+      },
+      {
+        image: "images/hydrojet-jardin.mp4",
+        title: "Disfruta de una limpieza más cómoda",
+        text: "Pasillos, piso del patio, macetas: limpias todo de forma rápida, sin equipos grandes ni conexiones eléctricas.",
+      },
+      {
+        image: "images/hydrojet-pasos.jpg",
+        title: "Paso a paso para usar tu boquilla",
+        text: "Fácil, rápido y sin herramientas: eliges el adaptador, lo conectas, instalas la boquilla, abres la llave y ajustas el chorro.",
+      },
+      {
+        image: "images/hydrojet-kit.jpg",
+        title: "Incluye adaptadores",
+        text: "La boquilla viene con 3 adaptadores para que se ajuste bien a tu manguera y a tu llave.",
+      },
+    ],
+    steps: [
+      { title: "Conecta el adaptador", text: "Elige el adaptador que se ajuste a tu manguera y colócalo firme." },
+      { title: "Instala la boquilla", text: "Enrosca la boquilla en el adaptador hasta que quede bien ajustada." },
+      { title: "Abre la llave del agua", text: "Verifica que no haya fugas." },
+      { title: "Ajusta el chorro", text: "Gira el cabezal para elegir concentrado, abanico o neblina, ¡y a limpiar!" },
+    ],
+    specs: {
+      "Tipo": "Boquilla para manguera",
+      "Chorro": "Ajustable: concentrado, abanico, neblina",
+      "Incluye": "3 adaptadores",
+      "Energía": "No necesita electricidad",
+    },
+    faq: [
+      { q: "¿Funciona con cualquier manguera?", a: "Viene con 3 adaptadores para que se ajuste a las mangueras y llaves de casa más comunes." },
+      { q: "¿Necesita electricidad?", a: "No. Funciona solo con la presión del agua de tu llave." },
+      { q: "¿Cómo cambio el tipo de chorro?", a: "Giras el cabezal de la boquilla: concentrado, abanico o neblina." },
+      { q: "¿Cómo pago?", a: "Pagas en efectivo cuando recibes tu pedido. No necesitas tarjeta." },
+      { q: "¿Cuánto tarda en llegar?", a: "Entre 1 y 3 días hábiles, según tu departamento. El envío es gratis." },
+    ],
+  },
 ];
 
 // A link to a product sold in other countries only (e.g. an ad link without &country=lb, opened
