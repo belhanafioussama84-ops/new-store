@@ -450,6 +450,8 @@ body.form-dark .trust-tiles svg { color: #c4b5fd; }
     transform: translateY(150%); transition: transform .3s;
   }
   .sticky.is-visible { transform: none; }
+  /* Phone keyboard open in the order form (js/landing.js): the floating button steps aside */
+  html body.is-typing .sticky { display: none !important; }
 }
 
 /* ---------- Floating WhatsApp button (js/common.js) ---------- */

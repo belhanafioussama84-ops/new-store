@@ -1061,7 +1061,16 @@
 
   // codForm (Guatemala, user 4 Dec 2026): the button always stays at the bottom of the screen, on
   // phones and computers. Tapped while the form is on screen, it sends the order; otherwise it goes to the form.
-  if (COUNTRY.codForm) {
+  // While the customer types in the form (phone keyboard open), the floating button hides: it sat
+  // right above the keyboard, over the field being filled (css/product.css, body.is-typing).
+  const typing = () => setTimeout(() => {
+    document.body.classList.toggle("is-typing", !!document.activeElement?.closest?.("#orderForm input, #orderForm select, #orderForm textarea"));
+  }, 50);
+  $("#orderForm").addEventListener("focusin", typing);
+  $("#orderForm").addEventListener("focusout", typing);
+  // 11 Dec 2026: the same for El Salvador's always-visible green button (cod-green). Before, a customer
+  // who filled the form and tapped it was only taken back up to the form: no order was sent.
+  if (COUNTRY.codForm || codGreen) {
     document.body.classList.add("has-sticky");
     $("#sticky").classList.add("is-visible");
     $("#sticky").addEventListener("click", (e) => {
