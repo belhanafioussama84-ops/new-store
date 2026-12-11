@@ -7,10 +7,12 @@
   <meta name="description" content="Order online. Free delivery and pay cash when your order arrives." />
   <meta name="theme-color" content="#1f4d3a" />
   <!-- Lebanon and El Salvador have their own colours: set them before the page shows (same choice as js/products.js) -->
-  <script>try{var c=new URLSearchParams(location.search).get("country")||localStorage.getItem("dukabora_country");if(!c)c={"America/El_Salvador":"sv","America/Guatemala":"gt"}[Intl.DateTimeFormat().resolvedOptions().timeZone];if(c==="sv"||c==="gt")document.documentElement.dataset.country="sv"}catch(e){}</script>
+  <script>try{var c=new URLSearchParams(location.search).get("country")||localStorage.getItem("dukabora_country");if(!c)c={"America/El_Salvador":"sv","America/Guatemala":"gt"}[Intl.DateTimeFormat().resolvedOptions().timeZone];if(c==="sv"||c==="gt"){document.documentElement.dataset.country="sv";document.documentElement.lang="es";}else if(c==="zm"||c==="lb"){document.documentElement.lang="en";}}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" /></noscript>
+  <link rel="canonical" href="https://dukaabora.store/product" />
   <link rel="icon" href="images/logo/logo.png" />
   <link rel="stylesheet" href="css/product.css" />
   <link rel="stylesheet" href="css/glam.css" />
@@ -77,7 +79,6 @@
           <p class="buy__cat" id="pCat"></p>
           <h1 id="pName"></h1>
           <p class="buy__desc" id="pDesc" hidden></p>
-          <p class="buy__hot"><span></span>Selling fast – limited stock at this price</p>
           <div class="buy__price" id="pPrice"></div>
           <p class="buy__check">✅ Open and check your order before you pay</p>
           <ul class="buy__perks">

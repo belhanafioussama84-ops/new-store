@@ -173,9 +173,7 @@ body.form-dark .trust-tiles svg { color: #c4b5fd; }
 .buy__cat { margin: 0 0 .5rem; font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
 .buy__head h1 { margin-bottom: .6rem; font-size: clamp(1.8rem, 3.4vw, 2.5rem); line-height: 1.15; }
 .buy__desc { margin: 0 0 1rem; color: var(--muted); font-size: 1rem; line-height: 1.6; }
-.buy__hot { display: inline-flex; align-items: center; gap: .5rem; margin: 0 0 1rem; padding: .35rem .85rem; border-radius: 999px; background: #fdecea; color: var(--danger); font-size: .82rem; font-weight: 700; }
-.buy__hot span { width: 7px; height: 7px; border-radius: 50%; background: var(--danger); animation: hot-blink 1.2s ease-in-out infinite; }
-@keyframes hot-blink { 50% { opacity: .25; } }
+
 .buy__price { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; margin-bottom: 1rem; }
 .buy__price strong { font-size: clamp(1.9rem, 3.5vw, 2.4rem); font-weight: 800; color: var(--accent); line-height: 1; }
 .buy__price s { color: var(--muted); font-size: 1rem; }
@@ -418,10 +416,11 @@ body.form-dark .trust-tiles svg { color: #c4b5fd; }
   .about__media { justify-self: center; }
   .steps { grid-template-columns: 1fr; }
 }
-/* Phones, every layout (user, 3 Dec 2026): small photo so the order form shows on the first screen */
+/* Phones, every layout (user, 3 Dec 2026): photo kept short so the order form starts on the first screen;
+   user, 11 Dec 2026: a bit bigger (was min(28vh, 240px)) */
 @media (max-width: 860px) {
   .crumbs, #pCat { display: none; }
-  body .product .gallery .gallery__main { aspect-ratio: auto; height: min(28vh, 240px); }
+  body .product .gallery .gallery__main { aspect-ratio: auto; height: min(42vh, 340px); }
   body .product .gallery .gallery__main img, body .product .gallery .gallery__main video { width: 100%; height: 100%; object-fit: contain; }
   body .product .gallery__thumbs { display: none; }
   body .product { gap: .6rem; }

@@ -47,6 +47,8 @@
 
   /* ---------- Product info ---------- */
   document.title = `${p.name} · ${STORE.name}`;
+  const canon = document.querySelector('link[rel="canonical"]');
+  if (canon) canon.href = `https://dukaabora.store/${COUNTRY.id}/${p.id}`;
   $("#crumbName").textContent = p.name;
   $("#pName").textContent = p.name;
   $("#pCat").textContent = `${p.category ? `${T(p.category)} · ` : ""}${STORE.name}`;

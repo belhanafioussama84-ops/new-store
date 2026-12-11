@@ -176,4 +176,6 @@
     $("#tCallUs").textContent = T("Contact us");
   }
   $("#year").textContent = new Date().getFullYear();
+  const fc = $("#footerCountry");
+  if (fc) fc.textContent = T(COUNTRY.name);
 })();

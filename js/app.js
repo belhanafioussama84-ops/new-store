@@ -50,6 +50,8 @@
     ["#chatWa", "#footerWa"].forEach((s) => { $(s).href = href; $(s).hidden = false; });
   }
   $("#year").textContent = new Date().getFullYear();
+  const fc = $("#footerCountry");
+  if (fc) fc.textContent = T(COUNTRY.name);
 
   /* ---------- El Salvador home, like the user's reference (cuelhome.com):
      a slider with one banner per product, categories, and shop cards with "Ver oferta".

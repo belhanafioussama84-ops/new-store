@@ -3,6 +3,7 @@
 .vscode
 google-sheet
 README.md
+HANDOVER.md
 wrangler.jsonc
 .assetsignore
 .wrangler

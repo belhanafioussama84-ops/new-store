@@ -68,7 +68,7 @@ const Shop = (() => {
     const check = (el, cond, msg) => { if (!el) return; setError(el, cond ? "" : msg); if (!cond) ok = false; };
 
     check(form.fullName, form.fullName.value.trim().length >= 3, T("Please enter your full name."));
-    check(form.phone, COUNTRY.phone.test(normalizePhone(form.phone.value)), T("Enter a valid Tanzanian number, e.g. 712 345 678."));
+    check(form.phone, COUNTRY.phone.test(normalizePhone(form.phone.value)), T(COUNTRY.phoneError || "Enter a valid phone number for your country."));
     check(form.region, form.region?.value.trim().length >= 2, T("Please choose your region."));
     check(form.city, form.city?.value.trim().length >= 2, T("Please enter your city."));
     if (form.landmark?.required) check(form.landmark, form.landmark.value.trim().length >= 3, T("Please enter a landmark near your home."));

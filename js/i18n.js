@@ -750,6 +750,7 @@ const ES = {
     "No pudimos enviar tu pedido. Revisa tu conexión a internet e inténtalo de nuevo.",
   "Select your region": "Selecciona tu departamento",
   "Please enter your full name.": "Escribe tu nombre completo.",
+  "Enter a valid phone number for your country.": "Escribe un número de teléfono válido.",
   "Enter a valid Tanzanian number, e.g. 712 345 678.": "Escribe un número válido de El Salvador, ej.: 7123 4567.",
   "Please choose your region.": "Escribe tu departamento.",
   "e.g. San Salvador": "Ej.: San Salvador",

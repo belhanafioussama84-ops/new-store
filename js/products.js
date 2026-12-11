@@ -60,27 +60,27 @@ const STORE = {
 const COUNTRIES = {
   tz: {
     id: "tz", name: "Tanzania", currency: "TSh", currencyCode: "TZS",
-    dial: "255", phone: /^[67]\d{8}$/, // mobile numbers: 6XX / 7XX XXX XXX
+    dial: "255", phone: /^[67]\d{8}$/, phoneError: "Enter a valid Tanzanian number, e.g. 712 345 678.",
     languages: ["sw", "en"],
     fastCity: "dar", // same / next day delivery
     noWhatsApp: true, // user, 27 Nov 2026: no WhatsApp button in Tanzania
   },
   zm: {
     id: "zm", name: "Zambia", currency: "KW", currencyCode: "ZMW",
-    dial: "260", phone: /^[79]\d{8}$/, // mobile numbers: 9XX / 7XX XXX XXX
+    dial: "260", phone: /^[79]\d{8}$/, phoneError: "Enter a valid Zambian number, e.g. 971 234 567.",
     languages: ["en"],
     fastCity: "lusaka",
   },
   lb: {
     id: "lb", name: "Lebanon", currency: "$", currencyCode: "USD",
-    dial: "961", phone: /^(3\d{6}|(7\d|8[16])\d{6})$/, // mobile numbers: 3 XXX XXX / 7X XXX XXX / 81 XXX XXX
+    dial: "961", phone: /^(3\d{6}|(7\d|8[16])\d{6})$/, phoneError: "Enter a valid Lebanese number, e.g. 71 234 567.",
     languages: ["en"],
     fastCity: "beirut",
     splitAddress: true, // the order form asks for the city and the address in two fields
   },
   sv: {
     id: "sv", name: "El Salvador", currency: "$", currencyCode: "USD",
-    dial: "503", phone: /^[267]\d{7}$/, // 8 digits: mobile 6XXX / 7XXX XXXX, landline 2XXX XXXX
+    dial: "503", phone: /^[267]\d{7}$/, phoneError: "Escribe un número válido de El Salvador, ej.: 7123 4567.",
     languages: ["es"], // Spanish only: ES in js/i18n.js
     fastCity: "san salvador",
     splitAddress: true,
@@ -116,7 +116,7 @@ const COUNTRIES = {
     // Guatemala (user, 24 Nov 2026): same design and same products as El Salvador (look: "sv":
     // its colours, its home page and its Spanish texts), prices in quetzales.
     id: "gt", look: "sv", name: "Guatemala", currency: "Q", currencyCode: "GTQ",
-    dial: "502", phone: /^[2-7]\d{7}$/, // 8 digits: mobile 3/4/5XXX XXXX, landline 2/6/7XXX XXXX
+    dial: "502", phone: /^[2-7]\d{7}$/, phoneError: "Escribe un número válido de Guatemala, ej.: 5123 4567.",
     languages: ["es"],
     fastCity: "guatemala",
     splitAddress: true,
