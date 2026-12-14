@@ -50,7 +50,14 @@
   const canon = document.querySelector('link[rel="canonical"]');
   if (canon) canon.href = `https://dukaabora.store/${COUNTRY.id}/${p.id}`;
 
-  // Product data for Google (JSON-LD). No star rating: only real customer reviews may go there.
+  // Product data for Google (JSON-LD). Stars ONLY from real reviews (customerReviews),
+  // never from the placeholder "rating" field (reviews: 0): Google penalises made-up ratings.
+  const realReviews = (p.customerReviews || []).filter((r) => r.stars);
+  const stars = realReviews.length
+    ? { aggregateRating: { "@type": "AggregateRating",
+        ratingValue: (realReviews.reduce((s, r) => s + r.stars, 0) / realReviews.length).toFixed(1),
+        reviewCount: realReviews.length, bestRating: 5 } }
+    : {};
   const ld = document.createElement("script");
   ld.type = "application/ld+json";
   ld.textContent = JSON.stringify({
@@ -68,6 +75,7 @@
       availability: "https://schema.org/InStock",
       url: `https://dukaabora.store/${COUNTRY.id}/${p.id}`,
     },
+    ...stars,
   });
   document.head.appendChild(ld);
 
