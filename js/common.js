@@ -50,9 +50,13 @@ const Shop = (() => {
   }
 
   function normalizePhone(raw) {
+    // The country code / leading 0 are removed ONLY when the number is not already a valid local one:
+    // a Guatemalan number can itself start with 502 (5021 2345), and was refused before (14 Dec 2026).
     let d = raw.replace(/\D/g, "");
-    if (d.startsWith(COUNTRY.dial)) d = d.slice(COUNTRY.dial.length);
-    if (d.startsWith("0")) d = d.slice(1);
+    const ok = () => COUNTRY.phone.test(d);
+    if (!ok() && d.startsWith("00" + COUNTRY.dial)) d = d.slice(2);
+    if (!ok() && d.startsWith(COUNTRY.dial)) d = d.slice(COUNTRY.dial.length);
+    if (!ok() && d.startsWith("0")) d = d.slice(1);
     return d;
   }
 
