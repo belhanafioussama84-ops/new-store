@@ -49,6 +49,40 @@
   document.title = `${p.name} · ${STORE.name}`;
   const canon = document.querySelector('link[rel="canonical"]');
   if (canon) canon.href = `https://dukaabora.store/${COUNTRY.id}/${p.id}`;
+
+  // Product data for Google (JSON-LD). No star rating: only real customer reviews may go there.
+  const ld = document.createElement("script");
+  ld.type = "application/ld+json";
+  ld.textContent = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: p.name,
+    description: p.description || "",
+    image: p.image ? `https://dukaabora.store/${p.image}` : undefined,
+    sku: p.sku || p.id,
+    brand: { "@type": "Brand", name: STORE.name },
+    offers: {
+      "@type": "Offer",
+      priceCurrency: COUNTRY.currencyCode,
+      price: String(p.price),
+      availability: "https://schema.org/InStock",
+      url: `https://dukaabora.store/${COUNTRY.id}/${p.id}`,
+    },
+  });
+  document.head.appendChild(ld);
+
+  // Load the first photo early (faster first screen)
+  if (images[0] && !/\.mp4$/i.test(images[0])) {
+    const pre = document.createElement("link");
+    pre.rel = "preload"; pre.as = "image"; pre.href = images[0];
+    document.head.appendChild(pre);
+  }
+
+  // Description shown by Google under the link
+  let metaDesc = document.querySelector('meta[name="description"]');
+  if (!metaDesc) { metaDesc = document.createElement("meta"); metaDesc.name = "description"; document.head.appendChild(metaDesc); }
+  metaDesc.content = `${p.name} · ${fmt(p.price)} · ${T("Free delivery")} · ${T("Pay on delivery")} · ${STORE.name}`;
+
   $("#crumbName").textContent = p.name;
   $("#pName").textContent = p.name;
   $("#pCat").textContent = `${p.category ? `${T(p.category)} · ` : ""}${STORE.name}`;
