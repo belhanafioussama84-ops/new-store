@@ -1,0 +1,125 @@
+/* ==========================================================
+   Premium "Shopify store" look, made for PHONES first (user, 14 Dec 2026: "htirafi", Shopify premium).
+   Loaded after css/modern.css on every page. Each country keeps its own colours (--accent, --blue).
+   Guatemala's own order form (body.form-cod) keeps its look.
+   To go back: remove the <link href="css/premium.css"> line from the pages.
+   ========================================================== */
+:root { --pm-line: #e6e8ec; --pm-soft: #f7f8fa; --pm-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 24px -12px rgba(16, 24, 40, .16); }
+
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+/* ---------- Header: slim and quiet ---------- */
+.top, .h-top { box-shadow: none !important; }
+@media (max-width: 640px) {
+  .top .brand img, .h-top .brand img { width: 34px !important; height: 34px !important; }
+  .brand strong { font-size: 1.12rem !important; }
+}
+
+/* ---------- Product photo: edge to edge on phones, like Shopify themes ---------- */
+@media (max-width: 640px) {
+  body .product .gallery { width: 100vw; max-width: none; margin-left: calc(50% - 50vw); margin-right: 0; }
+  body .product .gallery .gallery__main { border: 0 !important; border-radius: 0 !important; }
+  .gallery__arrow { width: 34px !important; height: 34px !important; background: rgba(255, 255, 255, .9) !important; box-shadow: 0 2px 10px rgba(0, 0, 0, .15) !important; }
+  .gallery__count { right: 12px !important; bottom: 12px !important; background: rgba(17, 24, 39, .72) !important; font-size: .75rem !important; }
+  .gallery__thumbs { padding-inline: 16px; scrollbar-width: none; }
+  .gallery__thumbs::-webkit-scrollbar { display: none; }
+  .thumb { width: 58px !important; height: 58px !important; border-width: 2px !important; border-radius: 10px !important; opacity: .7; }
+  .thumb.is-active { opacity: 1; box-shadow: none !important; }
+}
+
+/* ---------- Title and price ---------- */
+@media (max-width: 640px) {
+  #pName { margin-top: .35rem !important; font-size: 1.45rem !important; font-weight: 800 !important; letter-spacing: -.02em !important; }
+  .buy__price { gap: .6rem !important; margin-bottom: 1.1rem !important; }
+  .buy__price strong { font-size: 1.85rem !important; }
+}
+
+/* ---------- Order box: white card, thin border ---------- */
+body:not(.form-cod) #order.card, body:not(.form-cod) .order.card {
+  border: 1px solid var(--pm-line) !important;
+  box-shadow: var(--pm-shadow) !important;
+}
+@media (max-width: 640px) {
+  body:not(.form-cod) #order.card, body:not(.form-cod) .order.card { padding: 1.1rem 1rem 1.2rem !important; border-radius: 18px !important; }
+}
+.order__step h2 { letter-spacing: -.01em; }
+
+/* Offers: bundle cards like the Shopify bundle apps (grey line, the chosen one in the country colour) */
+body:not(.form-cod) .offer {
+  border: 1.5px solid var(--pm-line) !important;
+  background: #fff !important;
+  border-radius: 14px !important;
+  padding: 1rem !important;
+}
+body:not(.form-cod) .offer.is-active {
+  border: 2px solid var(--blue) !important;
+  background: var(--blue-soft) !important;
+  box-shadow: 0 6px 18px -10px color-mix(in srgb, var(--blue) 60%, transparent) !important;
+}
+body:not(.form-cod) .offer__dot { border-color: #c5cad3 !important; }
+body:not(.form-cod) .offer.is-active .offer__dot { border: 6px solid var(--blue) !important; }
+.offer__main strong { font-weight: 700 !important; letter-spacing: -.01em; }
+.offer__price { font-size: 1.05rem; }
+.offer__tag { top: -11px !important; padding: .22rem .65rem !important; font-size: .64rem !important; letter-spacing: .05em !important; box-shadow: 0 4px 10px -4px rgba(0, 0, 0, .3); }
+
+/* Form fields: white, thin grey line, coloured ring when typing */
+body:not(.form-cod) #orderForm .input {
+  min-height: 54px;
+  border: 1.5px solid var(--pm-line) !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+}
+body:not(.form-cod) #orderForm .input:focus-within {
+  border-color: var(--blue) !important;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 14%, transparent) !important;
+}
+body:not(.form-cod) #orderForm .has-error .input { border-color: var(--danger) !important; box-shadow: 0 0 0 4px rgba(217, 45, 32, .1) !important; }
+#orderForm label { font-size: .9rem !important; color: var(--ink); }
+#orderForm .input input::placeholder { color: #9aa1ad; }
+#orderForm .hint { font-size: .78rem !important; }
+
+/* Total box */
+body:not(.form-cod) .recap { background: var(--pm-soft) !important; border: 1px solid var(--pm-line); border-radius: 12px !important; }
+body:not(.form-cod) .recap .recap__total { border-top: 1px dashed #cfd4dc !important; }
+
+/* Order button: big, full width, clear press */
+#submitBtn { min-height: 58px; border-radius: 14px !important; font-size: 1.08rem !important; font-weight: 800 !important; }
+#submitBtn:active { transform: scale(.98) !important; }
+
+/* Pay on delivery / call / exchange tiles: white with thin line */
+.trust-tiles div { background: #fff !important; border: 1px solid var(--pm-line); color: var(--ink) !important; }
+
+/* Floating button on phones: room for the iPhone home bar */
+@media (max-width: 640px) {
+  .sticky { margin-bottom: env(safe-area-inset-bottom, 0) !important; }
+}
+
+/* ---------- Under the form: calmer text, softer cards ---------- */
+.buy__desc { color: #475467 !important; line-height: 1.6 !important; }
+.faq details { border: 1px solid var(--pm-line) !important; box-shadow: none !important; }
+
+/* ---------- Home: product cards ---------- */
+.svc, .h-card { border: 1px solid var(--pm-line) !important; box-shadow: var(--pm-shadow) !important; }
+@media (max-width: 640px) {
+  .svc__photo, .h-card__photo { background: #fff; }
+  .svc h3, .h-card h3 { font-weight: 600 !important; }
+  .svc__btn, .h-card__btn { min-height: 42px; display: grid !important; place-items: center; border-radius: 10px !important; }
+}
+
+/* ---------- Thank-you page ---------- */
+/* The "please answer our call" card covered the end of the text above it on phones */
+@media (max-width: 640px) {
+  .t-hero__inner { padding-bottom: 5rem !important; }
+  .t-hero__text { margin-bottom: 1.25rem !important; }
+}
+.t-call, .t-card { box-shadow: var(--pm-shadow) !important; }
+
+/* Customer photos row: it stuck out 2px on the right on phones, so the page moved sideways */
+@media (max-width: 640px) {
+  .real__grid { width: 100vw; max-width: none !important; margin: 0 0 0 calc(50% - 50vw) !important; box-sizing: border-box; }
+}
+
+/* Home: the category row stuck out 2px on the right on phones */
+@media (max-width: 640px) {
+  .svh__cats { width: 100vw !important; max-width: none !important; margin-inline: 0 !important; margin-left: calc(50% - 50vw) !important; box-sizing: border-box; }
+}
