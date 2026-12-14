@@ -32,6 +32,8 @@
   // ticker: dark moving announcement bar on top of the page, any layout (css/clear.css)
   if (p.ticker?.length) { const row = p.ticker.map((w) => `<span>${esc(T(w))}<i aria-hidden="true">✦</i></span>`).join(""); document.body.insertAdjacentHTML("afterbegin", `
       <div class="ck-ticker" role="region" aria-label="Anuncios"><div class="ck-ticker__track"><div>${row}</div><div aria-hidden="true">${row}</div></div></div>`); }
+  // photoBadge: small pill on the top photo, any layout (e.g. "💵 Pagas al recibir · Envío gratis")
+  if (p.photoBadge) $(".gallery__stage")?.insertAdjacentHTML("beforeend", `<span class="ur-badge">${esc(T(p.photoBadge))}</span>`);
   // blackFriday: { eyebrow, text } — any layout: black and gold banner above the name, "BLACK FRIDAY"
   // ribbon on the photo, black bar on top (css/glam.css, body.gl-bf). Delete it in products.js to remove.
   if (p.blackFriday) {
@@ -452,7 +454,7 @@
     }));
     // "Is it for me?": tap to choose
     document.querySelectorAll(".gl-ideal__card").forEach((c) => c.addEventListener("click", () => c.classList.toggle("is-on")));
-  } else if (["pro", "violet", "clear", "zen"].includes(p.layout)) {
+  } else if (["pro", "violet", "clear", "zen", "urban"].includes(p.layout)) {
     // layout: "pro" — navy and green blocks like the user's drain-claw reference page (css/pro.css):
     // dark name bar + green strip on top, then the page is a list of blocks ("blocks" in products.js),
     // each one typed by its key: img, h, p, anchor, ba, feats, cta, table, tiles, steps, dark, box,
@@ -465,6 +467,8 @@
     // layout: "zen" — navy and gold like the user's pillow reference page (zensleeparg.com, css/zen.css):
     // ✓ list + feature cards under the price, trust row under the button, then the blocks below
     // (slider, cards, positions, spots, compare, arrive, promise, band).
+    // layout: "urban" — white, black and orange like the user's sling-bag reference page (zolasphere.com,
+    // css/urban.css): video, photo cards with a caption, ✓ lists, uses, specs, a dark "no risk" band.
     document.body.classList.add("layout-story", "layout-pro", `layout-${p.layout}`);
     const E = (s) => esc(T(s));
     const B = (s) => E(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); // **bold** inside a text
@@ -521,7 +525,7 @@
       if (b.box) return `<div class="pr-box"><strong>${E(b.box.title)}</strong><p>${E(b.box.text)}</p></div>`;
       if (b.gallery) return `<div class="pr-gallery">${b.gallery.map((src) => `<figure>${pic(src)}</figure>`).join("")}</div>`;
       // Centred title + text
-      if (b.lead) return `<div class="pr-lead">${b.lead.eyebrow ? `<small>${E(b.lead.eyebrow)}</small>` : ""}<h2>${E(b.lead.h)}</h2>${b.lead.p ? `<p>${B(b.lead.p)}</p>` : ""}</div>`;
+      if (b.lead) return `<div class="pr-lead">${b.lead.eyebrow ? `<small>${E(b.lead.eyebrow)}</small>` : ""}<h2>${B(b.lead.h)}</h2>${b.lead.p ? `<p>${B(b.lead.p)}</p>` : ""}</div>`;
       // Full-width moving band of words (repeated so the loop has no gap)
       if (b.band) { const row = b.band.map((w) => `<span>${E(w)}</span>`).join(""); return `
         <div class="pr-band" aria-hidden="true"><div class="pr-band__track">${row.repeat(4)}</div></div>`; }
@@ -532,6 +536,19 @@
           ${b.safe.eyebrow ? `<small>${E(b.safe.eyebrow)}</small>` : ""}<h2>${E(b.safe.title)}</h2>
           <div class="pr-safe__grid">${b.safe.items.map(([i, t, x]) => `<div><span>${esc(i)}</span><strong>${E(t)}</strong><p>${E(x)}</p></div>`).join("")}</div>
         </div>`;
+      // ----- "urban" blocks (css/urban.css) -----
+      // Video in a rounded card under a small eyebrow and a title, a button under it
+      if (b.watch) { const x = b.watch; return `
+        <div class="ur-watch">${x.eyebrow ? `<small>${E(x.eyebrow)}</small>` : ""}<h2>${B(x.h)}</h2>
+          <figure class="ur-vid">${pic(x.src)}</figure>${x.cta ? `<a href="#order" class="ur-btn">${E(x.cta)}</a>` : ""}</div>`; }
+      // Photo card with a dark caption pill on it
+      if (b.card) return `<figure class="ur-card">${pic(b.card.img, b.card.tag)}${b.card.tag ? `<figcaption>${E(b.card.tag)}</figcaption>` : ""}</figure>`;
+      // Uses: [[icon, title, text]] cards
+      if (b.uses) return `<ul class="ur-uses">${b.uses.map(([i, t, x]) => `<li><span>${esc(i)}</span><strong>${E(t)}</strong><small>${E(x)}</small></li>`).join("")}</ul>`;
+      // Specifications: [[name, value]]
+      if (b.specs) return `<dl class="ur-specs">${b.specs.map(([k, v]) => `<div><dt>${E(k)}</dt><dd>${E(v)}</dd></div>`).join("")}</dl>`;
+      // Small grey note
+      if (b.note) return `<p class="ur-note">${E(b.note)}</p>`;
       // ----- "zen" blocks (css/zen.css) -----
       // Centred head used by the zen sections: gold pill, big title, grey text
       const head = (x, dark) => `<div class="zn-head${dark ? " is-dark" : ""}">${x.eyebrow ? `<small>${E(x.eyebrow)}</small>` : ""}<h2>${E(x.h)}</h2>${x.p ? `<p>${B(x.p)}</p>` : ""}</div>`;
@@ -793,6 +810,8 @@
   function renderSizes() {
     if (!p.sizes?.length) return;
     const qty = offer().qty;
+    // sizeDefault: that choice is already ticked for every piece (e.g. the first colour), one tap less
+    if (p.sizeDefault) for (let n = 0; n < qty; n++) chosenSizes[n] ??= p.sizeDefault;
     $("#sizeRows").innerHTML = Array.from({ length: qty }, (_, n) => `
       <div class="sizes__row" role="radiogroup" aria-label="${esc(`${T(`Choose your ${sizeWord}`)} · ${T("Piece {n}", { n: n + 1 })}`)}">
         ${qty > 1 ? `<span class="sizes__label">${T("Piece {n}", { n: n + 1 })}</span>` : ""}
@@ -808,6 +827,8 @@
     $("#sizeRows").addEventListener("change", (e) => {
       const n = Number(e.target.name.slice(4));
       chosenSizes[n] = e.target.value;
+      // sizeImages: { colour: photo number } — the top photo shows the colour just picked
+      if (p.sizeImages?.[e.target.value] != null) showImage(p.sizeImages[e.target.value]);
       e.target.closest(".sizes__row").querySelectorAll(".sizes__chip").forEach((c) => c.classList.toggle("is-active", c.contains(e.target)));
       if (chosenSizes.slice(0, offer().qty).every(Boolean)) $("#sizeError").textContent = "";
     });

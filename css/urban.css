@@ -1,0 +1,116 @@
+/* layout: "urban" — white, black and orange, like the user's sling-bag reference page (zolasphere.com).
+   Built on the "pro" blocks (css/pro.css); loaded after it. js/landing.js adds body.layout-urban. */
+body.layout-urban {
+  --accent: #f26a1b; --accent-2: #e2550a; --accent-soft: #fff3eb;
+  --pr-ink: #111318; --pr-muted: #5b616e; --pr-line: #eceef2;
+  --ur-grad: linear-gradient(135deg, #ff8a3d 0%, #f26a1b 55%, #e2550a 100%);
+  --blue: #f26a1b; --blue-soft: #fff3eb; --blue-line: #ffc9a6;
+  color: var(--pr-ink);
+}
+/* Guatemala's order form (body.form-cod) in orange too */
+body.layout-urban #order { --cf-accent: #f26a1b; --cf-soft: #fff3eb; --cf-cta: #f26a1b; }
+
+/* Top bar: black, white words, orange stars */
+body.layout-urban .ck-ticker { background: #111318 !important; color: #fff !important; }
+body.layout-urban .ck-ticker i { color: #ff8a3d !important; }
+
+/* Photo: small orange pill on it */
+.gallery__stage { position: relative; }
+.ur-badge { position: absolute; z-index: 3; top: 12px; left: 12px; padding: 6px 12px; border-radius: 999px; background: var(--ur-grad, #f26a1b); color: #fff; font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; box-shadow: 0 6px 16px -6px rgba(226, 85, 10, .6); pointer-events: none; }
+
+/* Name block: left aligned, small grey category on top, orange price */
+body.layout-urban h1, body.layout-urban .buy__cat { text-align: left; }
+body.layout-urban .buy__cat { color: var(--pr-muted); font-size: .72rem !important; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+body.layout-urban #pName { font-size: 1.6rem !important; font-weight: 900 !important; letter-spacing: -.03em !important; }
+body.layout-urban #pDesc { margin: .5rem 0 .9rem; color: #3f4450 !important; font-size: .98rem; line-height: 1.55; }
+body.layout-urban .buy__price { justify-content: flex-start; }
+body.layout-urban .buy__price strong { color: var(--accent) !important; font-size: 2.1rem !important; font-weight: 900 !important; }
+
+/* Order box: orange line around it */
+body.layout-urban #order.card { border: 2px solid var(--accent) !important; box-shadow: 0 18px 40px -22px rgba(242, 106, 27, .55) !important; }
+body.layout-urban #submitBtn { background: var(--ur-grad) !important; border: 0 !important; color: #fff !important; box-shadow: 0 12px 26px -12px rgba(226, 85, 10, .8) !important; }
+body.layout-urban .offer__tag { background: var(--ur-grad) !important; color: #fff !important; }
+/* Colour picker */
+body.layout-urban .sizes__chip { min-width: 96px; border-radius: 999px; }
+body.layout-urban .sizes__chip.is-active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-2); }
+
+/* 3 steps under the button (trustRow): 1 order, 2 we call (dark), 3 pay */
+body.layout-urban .cf-trust { display: none !important; }
+body.layout-urban .zn-trust { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; text-align: center; }
+body.layout-urban .zn-trust li { padding: 10px 6px; border: 1px solid var(--pr-line); border-radius: 14px; background: #fff; }
+body.layout-urban .zn-trust span { display: grid; place-items: center; width: 24px; height: 24px; margin: 0 auto 6px; border-radius: 50%; background: var(--ur-grad); color: #fff; font-size: .75rem; font-weight: 800; }
+body.layout-urban .zn-trust strong { display: block; color: var(--pr-ink); font-size: .78rem; line-height: 1.2; }
+body.layout-urban .zn-trust small { color: var(--pr-muted); font-size: .7rem; }
+body.layout-urban .zn-trust li:nth-child(2) { border-color: #111318; background: #111318; }
+body.layout-urban .zn-trust li:nth-child(2) strong { color: #fff; }
+body.layout-urban .zn-trust li:nth-child(2) small { color: #ff8a3d; }
+
+/* The long column */
+body.layout-urban .pr-story { font-size: 1rem; }
+.ur-watch { margin: 2.5rem 0 1.5rem; text-align: center; }
+.ur-watch small, body.layout-urban .pr-lead small, body.layout-urban .pr-safe small { display: block; margin-bottom: .35rem; color: var(--accent); font-size: .74rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.ur-watch h2, body.layout-urban .pr-lead h2 { margin: 0 0 .7rem; font-size: clamp(1.55rem, 7vw, 2rem); font-weight: 900; line-height: 1.12; letter-spacing: -.03em; color: var(--pr-ink); }
+.ur-watch h2 b, body.layout-urban .pr-lead h2 b { color: var(--accent); font-weight: 900; }
+body.layout-urban .pr-lead { margin: 2.6rem 0 1rem; text-align: left; }
+body.layout-urban .pr-lead p { color: var(--pr-muted); }
+.ur-vid { margin: 0 0 1rem; overflow: hidden; border-radius: 22px; background: #f3f4f6; box-shadow: 0 20px 40px -24px rgba(17, 19, 24, .5); }
+.ur-vid video, .ur-vid img { display: block; width: 100%; height: auto; }
+.ur-btn, body.layout-urban .pr-btn { display: block; max-width: 460px; margin: 0 auto; padding: 16px 20px; border-radius: 999px; background: var(--ur-grad) !important; color: #fff !important; font-weight: 800; text-align: center; text-decoration: none; box-shadow: 0 12px 26px -12px rgba(226, 85, 10, .8); }
+
+/* Photo card with a dark caption pill */
+.ur-card { position: relative; margin: 1.25rem 0; overflow: hidden; border-radius: 22px; background: #f3f4f6; }
+.ur-card img, .ur-card video { display: block; width: 100%; height: auto; }
+.ur-card figcaption { position: absolute; left: 12px; bottom: 12px; padding: 7px 13px; border-radius: 999px; background: rgba(17, 19, 24, .82); color: #fff; font-size: .78rem; font-weight: 700; backdrop-filter: blur(6px); }
+
+/* Feature list: orange icon squares, thin lines between */
+body.layout-urban .pr-feats { margin: 1rem 0 1.5rem; }
+body.layout-urban .pr-feats li { gap: 14px; margin: 0; padding: 14px 0; border-bottom: 1px solid var(--pr-line); }
+body.layout-urban .pr-feats li:last-child { border-bottom: 0; }
+body.layout-urban .pr-feats span { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); font-size: 1.3rem; }
+body.layout-urban .pr-feats strong { font-size: 1rem; }
+body.layout-urban .pr-feats p { color: var(--pr-muted); font-size: .92rem; }
+
+/* ✓ list, note */
+body.layout-urban .pr-checks li::before { color: var(--accent); }
+.ur-note { margin: -.5rem 0 1.5rem; color: var(--pr-muted); font-size: .82rem; font-style: italic; }
+
+/* What fits inside: 2 columns of chips */
+body.layout-urban .pr-pills { grid-template-columns: 1fr 1fr; gap: 8px; }
+body.layout-urban .pr-pills li { padding: 12px 14px; border: 1px solid var(--pr-line); border-radius: 12px; background: #fafafb; font-size: .9rem; font-weight: 700; }
+
+/* Uses: 3 cards */
+.ur-uses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 1rem 0 1.5rem; padding: 0; list-style: none; text-align: center; }
+.ur-uses li { padding: 14px 8px; border: 1px solid var(--pr-line); border-radius: 16px; background: #fff; }
+.ur-uses span { display: block; margin-bottom: 4px; font-size: 1.5rem; }
+.ur-uses strong { display: block; font-size: .9rem; }
+.ur-uses small { display: block; margin-top: 2px; color: var(--pr-muted); font-size: .74rem; line-height: 1.3; }
+
+/* Specifications */
+.ur-specs { margin: .5rem 0 1.5rem; overflow: hidden; border: 1px solid var(--pr-line); border-radius: 16px; }
+.ur-specs div { display: grid; grid-template-columns: 38% 1fr; gap: 10px; padding: 11px 14px; border-bottom: 1px solid var(--pr-line); font-size: .9rem; }
+.ur-specs div:nth-child(odd) { background: #fafafb; }
+.ur-specs div:last-child { border-bottom: 0; }
+.ur-specs dt { color: var(--pr-muted); font-weight: 600; }
+.ur-specs dd { margin: 0; font-weight: 700; }
+
+/* "You risk nothing": dark band */
+body.layout-urban .pr-safe { background: #111318; color: #fff; }
+body.layout-urban .pr-safe h2 { color: #fff; }
+body.layout-urban .pr-safe__grid div { padding: 14px; border-radius: 14px; background: rgba(255, 255, 255, .06); }
+body.layout-urban .pr-safe__grid strong { color: #fff; }
+body.layout-urban .pr-safe__grid p { color: #b9bec8; }
+
+body.layout-urban .pr-gallery figure { border-radius: 16px; aspect-ratio: 1 / 1; }
+body.layout-urban .faq summary::after { background: var(--accent-soft) !important; color: var(--accent) !important; }
+body.layout-urban .faq details[open] summary::after { background: var(--accent) !important; color: #fff !important; }
+
+/* Floating order button */
+body.layout-urban #sticky { background: var(--ur-grad) !important; border: 0 !important; color: #fff !important; }
+
+/* One moving bar on top only (the product's own); the shop's bar is hidden on this page */
+body.layout-urban .ticker { display: none !important; }
+
+/* "Elige tu color" title above the colour picker (Guatemala's form hid that line) */
+body.layout-urban #sizePick { margin-top: 14px; }
+body.layout-urban #sizePick .order__step { display: flex !important; margin: 0 0 8px !important; padding: 0 !important; border: 0 !important; }
+body.layout-urban #sizePick .order__step h2 { display: block !important; font-size: 13px; font-weight: 700; }
