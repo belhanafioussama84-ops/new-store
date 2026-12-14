@@ -857,7 +857,9 @@
       if (!dept || $("#region").value === dept) return;
       const town = sel.value;
       $("#region").value = dept;
-      fill();
+      // "change" (not only fill()): Guatemala's search-list button for the departamento shows it too;
+      // before, it stayed empty and customers picked it again, which wiped the municipio (14 Dec 2026)
+      $("#region").dispatchEvent(new Event("change"));
       sel.value = town;
       if ($("#region").closest(".has-error")) setError($("#region"), "");
     });

@@ -99,7 +99,9 @@ const Shop = (() => {
   // total defaults to price × qty; pass it for bundle offers (e.g. buy 2 for a lower price).
   function createOrder(form, p, qty, total = p.price * qty) {
     const o = {
-      number: "DB" + Date.now().toString().slice(-7),
+      // + 2 random digits (14 Dec 2026): the time alone repeats every ~2.8 h, and the sheet drops an
+      // order whose number is already there (as a duplicate), so two customers could lose one order
+      number: "DB" + Date.now().toString().slice(-7) + String(Math.floor(Math.random() * 100)).padStart(2, "0"),
       date: new Date().toISOString(),
       country: COUNTRY.name,
       currency: COUNTRY.currency,
