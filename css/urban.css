@@ -1,24 +1,24 @@
-/* layout: "urban" — white, black and orange, like the user's sling-bag reference page (zolasphere.com).
+/* layout: "urban" — white, black and blue (orange at first; blue asked by the user 14 Dec 2026), like the user's sling-bag reference page (zolasphere.com).
    Built on the "pro" blocks (css/pro.css); loaded after it. js/landing.js adds body.layout-urban. */
 body.layout-urban {
-  --accent: #f26a1b; --accent-2: #e2550a; --accent-soft: #fff3eb;
+  --accent: #1d5fe0; --accent-2: #1747b8; --accent-soft: #eef4ff;
   --pr-ink: #111318; --pr-muted: #5b616e; --pr-line: #eceef2;
-  --ur-grad: linear-gradient(135deg, #ff8a3d 0%, #f26a1b 55%, #e2550a 100%);
-  --blue: #f26a1b; --blue-soft: #fff3eb; --blue-line: #ffc9a6;
+  --ur-grad: linear-gradient(135deg, #5b9bff 0%, #1d5fe0 55%, #1747b8 100%);
+  --blue: #1d5fe0; --blue-soft: #eef4ff; --blue-line: #b9d0ff;
   color: var(--pr-ink);
 }
-/* Guatemala's order form (body.form-cod) in orange too */
-body.layout-urban #order { --cf-accent: #f26a1b; --cf-soft: #fff3eb; --cf-cta: #f26a1b; }
+/* Guatemala's order form (body.form-cod) in blue too */
+body.layout-urban #order { --cf-accent: #1d5fe0; --cf-soft: #eef4ff; --cf-cta: #1d5fe0; }
 
-/* Top bar: black, white words, orange stars */
+/* Top bar: black, white words, blue stars */
 body.layout-urban .ck-ticker { background: #111318 !important; color: #fff !important; }
-body.layout-urban .ck-ticker i { color: #ff8a3d !important; }
+body.layout-urban .ck-ticker i { color: #5b9bff !important; }
 
-/* Photo: small orange pill on it */
+/* Photo: small blue pill on it */
 .gallery__stage { position: relative; }
-.ur-badge { position: absolute; z-index: 3; top: 12px; left: 12px; padding: 6px 12px; border-radius: 999px; background: var(--ur-grad, #f26a1b); color: #fff; font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; box-shadow: 0 6px 16px -6px rgba(226, 85, 10, .6); pointer-events: none; }
+.ur-badge { position: absolute; z-index: 3; top: 12px; left: 12px; padding: 6px 12px; border-radius: 999px; background: var(--ur-grad, #1d5fe0); color: #fff; font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; box-shadow: 0 6px 16px -6px rgba(23, 71, 184, .6); pointer-events: none; }
 
-/* Name block: left aligned, small grey category on top, orange price */
+/* Name block: left aligned, small grey category on top, blue price */
 body.layout-urban h1, body.layout-urban .buy__cat { text-align: left; }
 body.layout-urban .buy__cat { color: var(--pr-muted); font-size: .72rem !important; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 body.layout-urban #pName { font-size: 1.6rem !important; font-weight: 900 !important; letter-spacing: -.03em !important; }
@@ -26,9 +26,9 @@ body.layout-urban #pDesc { margin: .5rem 0 .9rem; color: #3f4450 !important; fon
 body.layout-urban .buy__price { justify-content: flex-start; }
 body.layout-urban .buy__price strong { color: var(--accent) !important; font-size: 2.1rem !important; font-weight: 900 !important; }
 
-/* Order box: orange line around it */
-body.layout-urban #order.card { border: 2px solid var(--accent) !important; box-shadow: 0 18px 40px -22px rgba(242, 106, 27, .55) !important; }
-body.layout-urban #submitBtn { background: var(--ur-grad) !important; border: 0 !important; color: #fff !important; box-shadow: 0 12px 26px -12px rgba(226, 85, 10, .8) !important; }
+/* Order box: blue line around it */
+body.layout-urban #order.card { border: 2px solid var(--accent) !important; box-shadow: 0 18px 40px -22px rgba(29, 95, 224, .55) !important; }
+body.layout-urban #submitBtn { background: var(--ur-grad) !important; border: 0 !important; color: #fff !important; box-shadow: 0 12px 26px -12px rgba(23, 71, 184, .8) !important; }
 body.layout-urban .offer__tag { background: var(--ur-grad) !important; color: #fff !important; }
 /* Colour picker */
 body.layout-urban .sizes__chip { min-width: 96px; border-radius: 999px; }
@@ -43,7 +43,7 @@ body.layout-urban .zn-trust strong { display: block; color: var(--pr-ink); font-
 body.layout-urban .zn-trust small { color: var(--pr-muted); font-size: .7rem; }
 body.layout-urban .zn-trust li:nth-child(2) { border-color: #111318; background: #111318; }
 body.layout-urban .zn-trust li:nth-child(2) strong { color: #fff; }
-body.layout-urban .zn-trust li:nth-child(2) small { color: #ff8a3d; }
+body.layout-urban .zn-trust li:nth-child(2) small { color: #5b9bff; }
 
 /* The long column */
 body.layout-urban .pr-story { font-size: 1rem; }
@@ -55,14 +55,14 @@ body.layout-urban .pr-lead { margin: 2.6rem 0 1rem; text-align: left; }
 body.layout-urban .pr-lead p { color: var(--pr-muted); }
 .ur-vid { margin: 0 0 1rem; overflow: hidden; border-radius: 22px; background: #f3f4f6; box-shadow: 0 20px 40px -24px rgba(17, 19, 24, .5); }
 .ur-vid video, .ur-vid img { display: block; width: 100%; height: auto; }
-.ur-btn, body.layout-urban .pr-btn { display: block; max-width: 460px; margin: 0 auto; padding: 16px 20px; border-radius: 999px; background: var(--ur-grad) !important; color: #fff !important; font-weight: 800; text-align: center; text-decoration: none; box-shadow: 0 12px 26px -12px rgba(226, 85, 10, .8); }
+.ur-btn, body.layout-urban .pr-btn { display: block; max-width: 460px; margin: 0 auto; padding: 16px 20px; border-radius: 999px; background: var(--ur-grad) !important; color: #fff !important; font-weight: 800; text-align: center; text-decoration: none; box-shadow: 0 12px 26px -12px rgba(23, 71, 184, .8); }
 
 /* Photo card with a dark caption pill */
 .ur-card { position: relative; margin: 1.25rem 0; overflow: hidden; border-radius: 22px; background: #f3f4f6; }
 .ur-card img, .ur-card video { display: block; width: 100%; height: auto; }
 .ur-card figcaption { position: absolute; left: 12px; bottom: 12px; padding: 7px 13px; border-radius: 999px; background: rgba(17, 19, 24, .82); color: #fff; font-size: .78rem; font-weight: 700; backdrop-filter: blur(6px); }
 
-/* Feature list: orange icon squares, thin lines between */
+/* Feature list: blue icon squares, thin lines between */
 body.layout-urban .pr-feats { margin: 1rem 0 1.5rem; }
 body.layout-urban .pr-feats li { gap: 14px; margin: 0; padding: 14px 0; border-bottom: 1px solid var(--pr-line); }
 body.layout-urban .pr-feats li:last-child { border-bottom: 0; }

@@ -467,7 +467,7 @@
     // layout: "zen" — navy and gold like the user's pillow reference page (zensleeparg.com, css/zen.css):
     // ✓ list + feature cards under the price, trust row under the button, then the blocks below
     // (slider, cards, positions, spots, compare, arrive, promise, band).
-    // layout: "urban" — white, black and orange like the user's sling-bag reference page (zolasphere.com,
+    // layout: "urban" — white, black and blue (user, 14 Dec 2026; orange at first) like the user's sling-bag reference page (zolasphere.com,
     // css/urban.css): video, photo cards with a caption, ✓ lists, uses, specs, a dark "no risk" band.
     document.body.classList.add("layout-story", "layout-pro", `layout-${p.layout}`);
     const E = (s) => esc(T(s));
